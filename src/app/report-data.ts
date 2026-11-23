@@ -5,43 +5,35 @@
    structure changes. Edit figures and narrative strings below.
 
    CADENCE — weekly, Monday to Sunday, permanent.
-     This report covers November 9 – 15 against November 2 – 8.
+     This report covers November 16 – 22 against November 9 – 15.
 
    STRUCTURE. page.tsx is server-rendered and reads:
      R.compared, scoreboard.weeks, and per scoreboard row group / trend / fmt;
      R.engagement (visits and engaged visits by source). Trend arrays run
      oldest to newest; the last value is this week. Points older than the
      week before are as first reported (the ledgers); the week before is
-     re-read this cycle; short link weeks are all read November 16.
+     re-read this cycle; short link weeks are all read November 23.
 
-   API PULLS. All 4 figures read through the APIs on November 16, 7:53 AM
-     New York, by the scripts in the NYCDS repo (scripts/shortio-pull.mjs,
-     metricool-pull.mjs, gsc-pull.mjs and ga4-pull.mjs, each run with
-     --client eec). Each pull re-reads November 2 – 8 in the same run, and
-     GA4 leaves out our own traffic (eec-prototype.vercel.app and
-     figmentcreative.com) in every report. Stories, reel retention and last
-     week's per-piece Instagram figures from the Metricool connector, the
-     same morning.
+   API PULLS. All 4 figures read through the APIs on November 23, 9:13 –
+     9:14 AM New York, by the scripts in the NYCDS repo, each run with
+     --client eec. Each pull re-reads November 9 – 15 in the same run, and
+     GA4 leaves out our own traffic in every report. Stories, reel retention
+     and last week's per-piece Instagram figures from the Metricool connector,
+     the same morning.
 
-   COMPARISON COLUMN RESTATED. November 2 – 8 as read on November 16:
-     Instagram interactions 127 against the 115 deployed, views 7,580 against
-     7,553, reach per day 388 against 387, engagement rate 4.68% against
-     4.25%. Search impressions 498 against 496, click rate 9.64% against
-     9.68%, US position 4.51 against 4.52, clicks unchanged at 48. GA4
-     sessions 269 against 270 and direct 172 against 173; new visitors and
-     Google unchanged at 218 and 83. Short links: homepage 68 against 67,
-     named total 101 against 100, booking unchanged at 19.
+   COMPARISON COLUMN RESTATED. November 9 – 15 as read on November 23:
+     Instagram interactions 66 against the 59 deployed, views 7,359 against
+     7,341, reach per day 340 against 339, engagement rate 2.77% against
+     2.49%. Search impressions 1,094 against 1,089, click rate 5.30% against
+     5.33%, US position 8.23 against 8.24, clicks unchanged at 58. GA4
+     unchanged: sessions 306, new visitors 252, Google 78.
 
-   SHORT LINKS. All 5 weeks read November 16 (the rule since November 9).
-     October 12 – November 1 read exactly as on November 9, so only the
-     November 2 homepage point moves and the trend-shift guard passes on
-     every row.
-
-   NEW PAGES LIVE. The new Doctors section (the /doctors/ hub and 6
-     profiles), the rebuilt service pages and the 43 articles restored from
-     the V1 site with the /dental-blog/ index went live at the start of this
-     week (Walter, November 16). That is our work, so the client build states
-     it with authorship. No email campaign went out this week (Walter).
+   SHORT LINKS. All 5 weeks read November 23 (the rule since November 9).
+     Short.io re-counted every week again between November 16 and 23: its
+     All-clicks path view now returns what it reported as Human clicks on
+     November 16 (November 9 – 15: 74, the Human figure, against 97). Every
+     short link point moves, so the trend-shift guard flags both rows by
+     design.
 
    SOCIAL — drafted by Figment from Metricool in the social team’s voice. The
      social lead’s write-up follows after review; replace it then and re-check
@@ -54,27 +46,27 @@
    pull, or is plain arithmetic on two figures already present.
 
    SOURCE WINDOWS:
-     Instagram (Metricool API)        Nov 9 – 15 and Nov 2 – 8, both read
-                                      Nov 16. Points older than Nov 2 from the
+     Instagram (Metricool API)        Nov 16 – 22 and Nov 9 – 15, both read
+                                      Nov 23. Points older than Nov 9 from the
                                       Metricool ledger
-     Search Console (API)             Nov 9 – 15 and Nov 2 – 8, both read
-                                      Nov 16. US position from the US-filtered
+     Search Console (API)             Nov 16 – 22 and Nov 9 – 15, both read
+                                      Nov 23. US position from the US-filtered
                                       daily rows, weighted by impressions
-     Website (GA4 Data API)           Nov 9 – 15 and Nov 2 – 8, both read
-                                      Nov 16 7:53 AM, property 521198918, our
-                                      own traffic filtered out
-     Short links (Short.io API)       all 5 weeks read Nov 16. Path view, All
+     Website (GA4 Data API)           Nov 16 – 22 and Nov 9 – 15, both read
+                                      Nov 23, property 521198918, our own
+                                      traffic filtered out
+     Short links (Short.io API)       all 5 weeks read Nov 23. Path view, All
                                       clicks, /* filtered out in the query
      Podcast (Buzzsprout)             overview, agent and location CSVs
-                                      exported Nov 16, against the Nov 9
-                                      baselines, lifetime 5,839 and agent
-                                      total 5,833
-     Email (Constant Contact)         no campaign sent Nov 9 – 15; the Nov 5
+                                      exported Nov 23, against the Nov 16
+                                      baselines, lifetime 5,850 and agent
+                                      total 5,844
+     Email (Constant Contact)         no campaign sent Nov 16 – 22; the Nov 5
                                       campaign as read Nov 9
-     Trend history                    Oct 12 – Nov 1 from the ledgers, as
-                                      reported; Nov 2 – 8 re-read Nov 16;
-                                      Nov 9 – 15 read Nov 16. Short links: all
-                                      weeks Nov 16
+     Trend history                    Oct 19 – Nov 8 from the ledgers, as
+                                      reported; Nov 9 – 15 re-read Nov 23;
+                                      Nov 16 – 22 read Nov 23. Short links: all
+                                      weeks Nov 23
    ========================================================================== */
 
 type Variant = "client" | "internal";
@@ -119,22 +111,21 @@ export const has = (id: string) => NAV.some((n) => n.id === id);
    EVERY FIGURE HERE IS CLIENT-VISIBLE, in both builds — `figures` and
    `figureNote` are not variant-filtered. Only `internalNote` is.
 
-   This week leads on search appearances, which more than doubled in the
-   week the new doctor pages, the rebuilt service pages and the 43 restored
-   articles went live. That is our work, so the copy states it with
-   authorship. */
+   This week leads on search again: appearances more than doubled for a
+   second week as Google showed more of the restored articles and the new
+   doctor pages, and visits from Google rose. */
 const LEAD = {
   kicker: "Website and search",
-  headline: "Search appearances more than doubled in the week the new pages went live.",
-  deck: "At the start of the week we launched the new Doctors section and the rebuilt service pages, and restored 43 articles from the practice’s previous website. The site appeared in Google results 1,089 times, against 498 the week before, and 281 times on Sunday alone.",
+  headline: "Search appearances more than doubled again as Google showed more of the new pages.",
+  deck: "The site appeared in Google results 2,450 times, against 1,094 the week before. 15 of the 43 restored articles now appear in results, up from 7, and visits from Google search rose to 86, with 64 of them engaging with the site.",
   figures: [
-    { v: "1,089", l: "Appearances in Google" },
-    { v: "58", l: "Search clicks" },
-    { v: "252", l: "New website visitors" },
+    { v: "2,450", l: "Appearances in Google" },
+    { v: "86", l: "Visits from Google search" },
+    { v: "15", l: "Restored articles in Google results" },
   ],
-  figureNote: "Against 498, 48 and 218 the week before.",
+  figureNote: "Against 1,094, 78 and 7 the week before.",
   internalNote:
-    "We put the new Doctors section (the /doctors/ hub and 6 profiles), the rebuilt service pages and the 43 V1 articles with the Dental Blog index and 7 redirects live at the start of the week, so the client build takes authorship. Impressions 498 to 1,089 and clicks 48 to 58; daily impressions 94 on Monday to 281 on Sunday. The articles took 569 page impressions and 9 clicks, the doctor pages 307 and 3. US position 4.51 to 8.24 and click rate 9.64% to 5.33% because the new pages enter low (sinus lift side effects 11.66, failed gum graft 13.21, throbbing pain after root canal 59), while the homepage moved up, 3.21 to 2.74. New users on the 404 page 89 to 26. Booking short links 19 to 31, the most in the 5 weeks shown. Instagram softer: interactions 127 to 59, reach per day 388 to 339, followers up 10. Podcast 44 to 11 with no episode since October 29. No email this week.",
+    "Second week of the new pages. Impressions 1,094 to 2,450 and clicks 58 to 60; daily impressions held between 304 and 406 all week, against 94 to 286 the week before. Restored articles: 15 pages with impressions, 1,960 page impressions and 18 clicks, from 7, 574 and 9; dry socket alone 860 and 10. Doctor pages 565 and 9, from 307 and 3. US position 8.23 to 13.91 and click rate 5.30% to 2.45%, diluted again by articles entering far down (desktop 29.95). Google visits 78 to 86, 74.4% engaged. New visitors 252 to 181: the week before carried 97 new users landing on article addresses with 5 engaged and 26 on the 404 page; this week 41 and 7, with some overlap between the 2. Engaged sessions still rose, 97 to 101. Doctor page landings 18 to 40, with /our-doctors/ gone from both GA4 and Search Console. Short.io re-counted every week again and now reports what it called Human clicks; on that basis booking 7, against 6 to 23 in the earlier weeks, and homepage 16, the lowest of the 5. Instagram quiet: interactions 66 to 32, reach per day 340 to 197, Story impressions 2,354 to 542.",
 };
 
 /* --------------------------------------------------------------- THE BRIEF */
@@ -143,50 +134,49 @@ const LEAD = {
    how internal copy reached the client build once already; and it forced both
    builds to share a grouping, which stopped working once the client brief
    wanted Email and Podcast as their own columns. The grid is auto-fit, so the
-   two arrays no longer have to be the same length. No email went out this
-   week, so the client brief has no Email column. */
+   two arrays no longer have to be the same length. */
 type BriefItem = { role: string; text: string };
 
 const BRIEF_CLIENT: BriefItem[] = [
   {
-    role: "Website",
-    text: "At the start of the week we launched the new Doctors section and the rebuilt service pages, and restored 43 articles from the practice’s previous website. The articles are already appearing in Google results: the one on dry socket after a bone graft appeared 242 times and drew 5 clicks.",
+    role: "Search",
+    text: "15 of the 43 restored articles now appear in Google results, up from 7, and they drew 18 clicks, against 9. The article on dry socket after a bone graft appeared 860 times and drew 10 clicks.",
   },
   {
-    role: "Short links",
-    text: "The booking short links took 31 clicks, up from 19 and the most in the 5 weeks shown: 17 for Midtown and 14 for the Upper East Side.",
+    role: "Website",
+    text: "Visits from Google search rose to 86 from 78, and 64 of them engaged with the site. Doctor pages were the starting page for 40 visits, against 18, led by the Doctors page with 25 and Dr. Jonathan Shiloah’s profile with 9.",
   },
   {
     role: "Instagram",
-    text: "The account gained 10 followers, reaching 3,362. The November 10 reel, an excerpt from the Beyond the Plate episode with Alexandra Cerone, drew 7 comments, and Stories reached 154 accounts on average, up from 120.",
+    text: "The November 18 reel, a second excerpt from the Beyond the Plate episode with Alexandra Cerone, drew 25 interactions on 476 accounts reached, an engagement rate of 5.25%, and was reposted 4 times.",
   },
 ];
 
 const BRIEF_INTERNAL: BriefItem[] = [
   {
     role: "What improved",
-    text: "Impressions 498 to 1,089 and clicks 48 to 58 with the new pages live: the restored articles 569 page impressions and 9 clicks, dry socket alone 242 and 5; the doctor pages 307 and 3. Daily impressions 94 on Monday to 281 on Sunday. Homepage position 3.21 to 2.74. New users on the 404 page 89 to 26. New visitors 218 to 252, or 129 to 226 leaving out 404 arrivals. Google visits 69.2% engaged at 67.8 seconds, from 60.2% and 56.6. Booking short links 19 to 31, Upper East Side 6 to 14. Followers up 10; Story impressions 1,494 to 2,354 and average reach 120 to 154.",
+    text: "Impressions 1,094 to 2,450 and clicks 58 to 60. Restored articles 15 pages, 1,960 page impressions and 18 clicks, from 7, 574 and 9; dry socket 860 and 10. Doctor pages 565 and 9, from 307 and 3; doctor page landings 18 to 40, Dr. Shiloah’s profile 9. Google visits 78 to 86, 74.4% engaged against 69.2%. Bing 4 to 12 sessions, 9 engaged. Engaged sessions 97 to 101 and engagement time 29.1 to 33.9 seconds per active user. Article landings 41 with 17 engaged, against 98 with 5. 404 new users 26 to 7.",
   },
   {
     role: "What softened",
-    text: "US position 4.51 to 8.24 and click rate 9.64% to 5.33%, both pulled down by new pages entering low. Google visits 83 to 78. Instagram interactions 127 to 59, reach per day 388 to 339, accounts engaged 183 to 107, against a week carrying the Beyond the Plate reel at 84; the 3 feed posts drew 16 between them. Homepage short link 68 to 58. Podcast 44 to 11, with Web Browser at 0 and no episode since October 29. 99 sessions landed on article addresses and 5 engaged. No email sent.",
+    text: "US position 8.23 to 13.91 and click rate 5.30% to 2.45%, diluted by article pages deep in the results. New visitors 252 to 181 and direct 200 to 114, most likely mostly the old-address and article-landing traffic of launch week (no source-by-landing split to confirm). Short links on Short.io’s new count: booking 23 to 7, homepage 43 to 16. Instagram: interactions 66 to 32, views 7,359 to 3,861, reach per day 340 to 197, accounts engaged 107 to 57, Stories 15 to 4. Followers down 1.",
   },
   {
     role: "Next action",
-    text: "Redirect the old addresses still landing on the 404 page ourselves, now that the Redirection plugin is installed: the 7 with search history in the restore notes, then /covid-19-precautions-and-preventions and /services/10/ridgepreservation, 3 visits each. Decide whether /our-doctors/ redirects to the new /doctors/ hub. Fix the Dr. Vitaliya Sobol page title and hide the /author/lbm archive. Book the next podcast episode.",
+    text: "Confirm whether /our-doctors/ now redirects to /doctors/ (it vanished from GA4 and Search Console this week). Unpublish /copy-of-dr-edgard-el-chaar, a duplicate doctor page that took a landing. Fix the Dr. Vitaliya Sobol page title and hide /author/lbm. Read the restored articles in Search Console as planned, December 2. Settle the short link basis with Walter.",
   },
 ];
 
 export const R = {
   client: "Edgard El Chaar, DDS, PC",
   studio: "Figment Creative",
-  period: "November 9 – 15, 2026",
-  compared: "Compared with November 2 – 8",
-  context: "November 9 – 15, 2026 · compared with the week before",
+  period: "November 16 – 22, 2026",
+  compared: "Compared with November 9 – 15",
+  context: "November 16 – 22, 2026 · compared with the week before",
 
   meta: [
-    { k: "This week", v: "November 9 – 15, 2026" },
-    { k: "Compared with", v: "November 2 – 8, 2026" },
+    { k: "This week", v: "November 16 – 22, 2026" },
+    { k: "Compared with", v: "November 9 – 15, 2026" },
     { k: "Both weeks", v: "7 days, Monday to Sunday" },
   ],
 
@@ -205,222 +195,218 @@ export const R = {
   /* ---------------------------------------------------- THE PERIOD CHART */
   period_: {
     lede: "New visitors to the website each day, this week and the week before.",
-    bandA: "Previous week · Nov 2 – 8",
-    bandB: "This week · Nov 9 – 15",
-    /* GA4 API pull, both weeks read November 16 with our own traffic filtered
-       out. The previous week re-reads unchanged at 218. `shade` marks the
+    bandA: "Previous week · Nov 9 – 15",
+    bandB: "This week · Nov 16 – 22",
+    /* GA4 API pull, both weeks read November 23 with our own traffic filtered
+       out. The previous week re-reads unchanged at 252. `shade` marks the
        previous week. */
     daily: [
-      { d: "Nov 2", v: 52, shade: true },
-      { d: "Nov 3", v: 26, shade: true },
-      { d: "Nov 4", v: 31, shade: true },
-      { d: "Nov 5", v: 32, shade: true },
-      { d: "Nov 6", v: 23, shade: true },
-      { d: "Nov 7", v: 25, shade: true },
-      { d: "Nov 8", v: 29, shade: true },
-      { d: "Nov 9", v: 43 },
-      { d: "Nov 10", v: 31 },
-      { d: "Nov 11", v: 25 },
-      { d: "Nov 12", v: 68 },
-      { d: "Nov 13", v: 40 },
-      { d: "Nov 14", v: 30 },
-      { d: "Nov 15", v: 15 },
+      { d: "Nov 9", v: 43, shade: true },
+      { d: "Nov 10", v: 31, shade: true },
+      { d: "Nov 11", v: 25, shade: true },
+      { d: "Nov 12", v: 68, shade: true },
+      { d: "Nov 13", v: 40, shade: true },
+      { d: "Nov 14", v: 30, shade: true },
+      { d: "Nov 15", v: 15, shade: true },
+      { d: "Nov 16", v: 37 },
+      { d: "Nov 17", v: 29 },
+      { d: "Nov 18", v: 35 },
+      { d: "Nov 19", v: 27 },
+      { d: "Nov 20", v: 23 },
+      { d: "Nov 21", v: 13 },
+      { d: "Nov 22", v: 17 },
     ],
     note:
-      "252 new visitors against 218, and sessions 269 to 306. Only 26 reached the 404 page, against 89, the week the 43 restored articles began answering at their old addresses; leave those out and new visitors rose 129 to 226. November 12 was the busiest day at 68 new visitors, with 75 sessions and 16 engaged. Direct 172 to 200, 14.5% engaged against 8.7%. 99 sessions landed on article addresses, 98 of them new users, some most likely on November 9 before the pages went live, and 5 engaged. With those in the new-visitor count, and November 12 at 16 engaged of 75 sessions, Google visits remain the cleaner measure of interest. Google 83 to 78. The 6 Constant Contact sessions came from app.constantcontact.com with 1 active user and no new users, most likely 1 person working in the Constant Contact app rather than email readers.",
+      "181 new visitors against 252, and sessions 306 to 230, yet engaged sessions rose 97 to 101 and engagement time per active user 29.1 to 33.9 seconds. Most of the fall is the launch-week traffic leaving: new users landing on article addresses fell 97 to 41 and on the 404 page 26 to 7. The 2 groups overlap, since some 404 arrivals last week were article addresses hit before launch, so the distinct drop is roughly 60 of the 71. Article landings now engage: 17 of 41, against 5 of 98. Direct 200 to 114, 15.8% engaged against 14.5%. November 16 was the busiest day at 37; the weekend was the quietest, 13 and 17.",
     noteClient:
-      "252 new visitors this week, against 218 the week before, with November 12 the busiest day at 68.",
+      "181 new visitors this week, against 252 the week before, when the restored articles first went live and drew many brief visits. More of this week’s visits engaged with the site: 101, against 97.",
   },
 
   /* ------------------------------------------------- VISITS THAT ENGAGED */
   engagement: {
     title: "Which visits engaged",
     lede: "Every visit to the website this week, by where it came from. The darker part of each bar is the visits that engaged with the site.",
-    /* GA4 API pull, November 9 – 15, our own traffic filtered out. Other
-       sources combines 8 sources with 28 sessions and 14 engaged; seconds are
-       engagement time divided by sessions, 1,058 ÷ 28 = 38. */
+    /* GA4 API pull, November 16 – 22, our own traffic filtered out. Other
+       sources combines 9 sources with 30 sessions and 19 engaged; seconds are
+       engagement time divided by sessions, 1,131 ÷ 30 = 38. 1 session with no
+       source is left out of the 3 rows. */
     rows: [
-      { label: "Direct", sessions: 200, engaged: 29, seconds: 7 },
-      { label: "Google search", sessions: 78, engaged: 54, seconds: 68 },
-      { label: "Other sources", sessions: 28, engaged: 14, seconds: 38 },
+      { label: "Direct", sessions: 114, engaged: 18, seconds: 9 },
+      { label: "Google search", sessions: 86, engaged: 64, seconds: 52 },
+      { label: "Other sources", sessions: 30, engaged: 19, seconds: 38 },
     ],
     note:
-      "Direct 200 sessions with 29 engaged, 14.5%, averaging 6.7 seconds, against 172, 15 and 3.2. Google 78 at 69.2% engaged, averaging 67.8 seconds against 56.6. Other sources: 8 sources, 28 sessions, 14 engaged, 38 seconds on average: Constant Contact 6, aocr.org 4, Bing 4, iq.jpmchase.net 4, the Instagram bio link 4, LinkedIn 3 at 226 seconds on average, local.yobi.com 2 and m.facebook.com 1. Our own visits stay filtered out: eec-prototype.vercel.app and figmentcreative.com.",
+      "Direct 114 sessions with 18 engaged, 15.8%, averaging 9.5 seconds, against 200, 29 and 6.7. Google 86 at 74.4% engaged, averaging 51.8 seconds against 67.8. Other sources: 9 sources, 30 sessions, 19 engaged, 38 seconds on average: Bing 12 with 9 engaged at 79 seconds, LinkedIn 4, m.facebook.com 3, Yahoo 3, campaignlp.constantcontact.com 2, the Instagram bio link 2, pemphigus.org 2, facebook.com 1 and zocdoc.lightning.force.com 1. Search engines other than Google sent 15. Our own visits stay filtered out: eec-prototype.vercel.app and figmentcreative.com.",
     noteClient:
-      "Google search sent 78 visits, and 54 of them engaged with the site, averaging 68 seconds against 57 the week before. Direct visits were the largest group at 200, and more of them engaged: 29, against 15.",
+      "Google search sent 86 visits, up from 78, and 64 of them engaged with the site. Bing and Yahoo added 15 more search visits, 12 of which engaged.",
   },
 
   /* ------------------------------------------------------------ SCOREBOARD */
   scoreboard: {
     lede: "Each measure this week and the week before, with its trend over the last 5 weeks. This week is the plum dot.",
-    weeks: ["Oct 12", "Oct 19", "Oct 26", "Nov 2", "Nov 9"],
+    weeks: ["Oct 19", "Oct 26", "Nov 2", "Nov 9", "Nov 16"],
     cols: [
-      { label: "This week", sub: "Nov 9 – 15" },
-      { label: "Previous week", sub: "Nov 2 – 8" },
+      { label: "This week", sub: "Nov 16 – 22" },
+      { label: "Previous week", sub: "Nov 9 – 15" },
     ],
     rows: [
-      /* Groups render in the order the rows appear. Search leads this week
-         because appearances more than doubled with the new pages live, then
-         Short links (booking the most in 5 weeks) and Website; within each
-         group the rows that grew come first. Every row note carries the
-         context that explains the figure, so no row has to be read on its
-         own. Short link weeks are all read November 16 (see the header). */
+      /* Groups render in the order the rows appear. Search leads (appearances
+         more than doubled again), then Website, where Google visits grew;
+         within each group the rows that grew come first. Every row note
+         carries the context that explains the figure. Short link weeks are
+         all read November 23 (see the header). */
       {
         k: "Search impressions",
-        note: "Times the site appeared in Google results. The new doctor pages and the restored articles began appearing this week",
+        note: "Times the site appeared in Google results. 15 of the 43 restored articles now appear, up from 7",
         group: "Search", fmt: "int",
-        trend: [512, 466, 428, 498, 1089],
-        cells: [{ v: "1,089", c: "+118.7%", dir: "up" }, { v: "498", c: "", dir: "flat" }],
+        trend: [466, 428, 498, 1094, 2450],
+        cells: [{ v: "2,450", c: "+123.9%", dir: "up" }, { v: "1,094", c: "", dir: "flat" }],
       },
       {
         k: "Search clicks",
-        note: "Clicks from Google results to the site. The homepage took 31 and the restored articles 9",
+        note: "Clicks from Google results to the site. The restored articles took 18, up from 9, and the homepage 27",
         group: "Search", fmt: "int",
-        trend: [62, 52, 41, 48, 58],
-        cells: [{ v: "58", c: "+20.8%", dir: "up" }, { v: "48", c: "", dir: "flat" }],
+        trend: [52, 41, 48, 58, 60],
+        cells: [{ v: "60", c: "+3.4%", dir: "up" }, { v: "58", c: "", dir: "flat" }],
       },
       {
         k: "Search click rate",
-        note: "Share of people who saw the site in Google and clicked through. Clicks rose while appearances more than doubled, so the share is lower",
+        note: "Share of people who saw the site in Google and clicked through. Appearances more than doubled again while clicks rose, so the share is lower",
         group: "Search", fmt: "pct",
-        trend: [12.11, 11.16, 9.58, 9.64, 5.33],
-        cells: [{ v: "5.33%", c: "−4.31 points", dir: "down" }, { v: "9.64%", c: "", dir: "flat" }],
+        trend: [11.16, 9.58, 9.64, 5.30, 2.45],
+        cells: [{ v: "2.45%", c: "−2.85 points", dir: "down" }, { v: "5.30%", c: "", dir: "flat" }],
       },
       {
         k: "Average search position",
-        note: "US searches only, and lower is better. The new articles enter further down the results than searches for the practice, which raises the average position number, while the homepage moved up",
+        note: "US searches only, and lower is better. The restored articles enter further down the results than searches for the practice, which raises the average position number, while the homepage held its place",
         group: "Search", fmt: "pos",
-        trend: [5.05, 5.25, 4.79, 4.51, 8.24],
-        cells: [{ v: "8.24", c: "from 4.51", dir: "down" }, { v: "4.51", c: "", dir: "flat" }],
-      },
-      {
-        k: "Booking link clicks",
-        note: "Midtown 17, up from 13, and Upper East Side 14, up from 6. The most in the 5 weeks shown",
-        group: "Short links", fmt: "int",
-        trend: [18, 13, 27, 19, 31],
-        cells: [{ v: "31", c: "+63.2%", dir: "up" }, { v: "19", c: "", dir: "flat" }],
-      },
-      {
-        k: "Homepage link clicks",
-        note: "Clicks on the short link to the homepage. Across all the named short links, clicks were 97, against 101",
-        group: "Short links", fmt: "int",
-        trend: [79, 98, 55, 68, 58],
-        cells: [{ v: "58", c: "−14.7%", dir: "down" }, { v: "68", c: "", dir: "flat" }],
-      },
-      {
-        k: "Website new visitors",
-        note: "The busiest day was November 12, with 68",
-        group: "Website", fmt: "int",
-        trend: [172, 294, 156, 218, 252],
-        cells: [{ v: "252", c: "+15.6%", dir: "up" }, { v: "218", c: "", dir: "flat" }],
+        trend: [5.25, 4.79, 4.51, 8.23, 13.91],
+        cells: [{ v: "13.91", c: "from 8.23", dir: "down" }, { v: "8.23", c: "", dir: "flat" }],
       },
       {
         k: "Visits from Google search",
-        note: "These visits averaged 68 seconds on the site, against 57, and 54 of the 78 engaged",
+        note: "64 of the 86 engaged with the site, against 54 of 78",
         group: "Website", fmt: "int",
-        trend: [99, 83, 64, 83, 78],
-        cells: [{ v: "78", c: "−6.0%", dir: "down" }, { v: "83", c: "", dir: "flat" }],
+        trend: [83, 64, 83, 78, 86],
+        cells: [{ v: "86", c: "+10.3%", dir: "up" }, { v: "78", c: "", dir: "flat" }],
+      },
+      {
+        k: "Website new visitors",
+        note: "The week before included many brief visits as the restored articles went live. Visits that engaged with the site rose to 101, from 97",
+        group: "Website", fmt: "int",
+        trend: [294, 156, 218, 252, 181],
+        cells: [{ v: "181", c: "−28.2%", dir: "down" }, { v: "252", c: "", dir: "flat" }],
+      },
+      {
+        k: "Booking link clicks",
+        note: "Midtown 4 and Upper East Side 3. On Short.io’s new count, applied to every earlier week, the week before was the highest of the 5 weeks shown",
+        group: "Short links", fmt: "int",
+        trend: [6, 21, 15, 23, 7],
+        cells: [{ v: "7", c: "−69.6%", dir: "down" }, { v: "23", c: "", dir: "flat" }],
+      },
+      {
+        k: "Homepage link clicks",
+        note: "Clicks on the short link to the homepage. Short.io changed how it counts clicks and applied the change to every earlier week, so all 5 weeks shown use the new count",
+        group: "Short links", fmt: "int",
+        trend: [56, 39, 57, 43, 16],
+        cells: [{ v: "16", c: "−62.8%", dir: "down" }, { v: "43", c: "", dir: "flat" }],
       },
       {
         k: "Followers",
-        note: "Up 10 on the week, to 3,362",
+        note: "3,361 followers, steady on the week",
         group: "Instagram", fmt: "int",
-        trend: [3264, 3267, 3353, 3352, 3362],
-        cells: [{ v: "3,362", c: "+10", dir: "up" }, { v: "3,352", c: "−1", dir: "flat" }],
+        trend: [3267, 3353, 3352, 3362, 3361],
+        cells: [{ v: "3,361", c: "−1", dir: "down" }, { v: "3,362", c: "+10", dir: "flat" }],
       },
       {
         k: "Instagram views",
-        note: "Metricool’s account total for every format, close to the week before",
+        note: "Metricool’s account total for every format, including earlier posts. The pieces published the week before have taken 2,667 views so far, against 1,422 for this week’s",
         group: "Instagram", fmt: "int",
-        trend: [6083, 2951, 16731, 7580, 7341],
-        cells: [{ v: "7,341", c: "−3.2%", dir: "down" }, { v: "7,580", c: "", dir: "flat" }],
+        trend: [2951, 16731, 7580, 7359, 3861],
+        cells: [{ v: "3,861", c: "−47.5%", dir: "down" }, { v: "7,359", c: "", dir: "flat" }],
       },
       {
         k: "Instagram reach per day",
-        note: "Average accounts reached each day. The week before included the November 6 episode announcement reel, which has reached 977 accounts",
+        note: "Average accounts reached each day. The week before included the November 10 excerpt, which has reached 553 accounts; this week’s November 18 excerpt has reached 476",
         group: "Instagram", fmt: "int",
-        trend: [381, 136, 1396, 388, 339],
-        cells: [{ v: "339", c: "−12.6%", dir: "down" }, { v: "388", c: "", dir: "flat" }],
+        trend: [136, 1396, 388, 340, 197],
+        cells: [{ v: "197", c: "−42.1%", dir: "down" }, { v: "340", c: "", dir: "flat" }],
       },
       {
         k: "Instagram interactions",
-        note: "Likes, comments, saves and shares. The week before included the November 6 episode announcement reel, which has drawn 84",
+        note: "Likes, comments, saves and shares. The week before included the November 10 excerpt, which has drawn 44; this week’s November 18 excerpt has drawn 25",
         group: "Instagram", fmt: "int",
-        trend: [157, 31, 275, 127, 59],
-        cells: [{ v: "59", c: "−53.5%", dir: "down" }, { v: "127", c: "", dir: "flat" }],
+        trend: [31, 275, 127, 66, 32],
+        cells: [{ v: "32", c: "−51.5%", dir: "down" }, { v: "66", c: "", dir: "flat" }],
       },
       {
         k: "Instagram engagement rate",
-        note: "Interactions divided by the week’s total reach. On its own reach, the November 10 reel came in at 7.98%",
+        note: "Interactions divided by the week’s total reach. On its own reach, the November 18 reel came in at 5.25%",
         group: "Instagram", fmt: "pct",
-        trend: [5.89, 3.26, 2.81, 4.68, 2.49],
-        cells: [{ v: "2.49%", c: "−2.19 points", dir: "down" }, { v: "4.68%", c: "", dir: "flat" }],
+        trend: [3.26, 2.81, 4.68, 2.77, 2.32],
+        cells: [{ v: "2.32%", c: "−0.45 points", dir: "down" }, { v: "2.77%", c: "", dir: "flat" }],
       },
       {
         k: "Podcast downloads",
-        note: "The week before was the first full week of the latest episode, Beyond the Plate, promoted on Instagram on November 6. Lifetime downloads now stand at 5,850",
+        note: "No new episode has gone out since October 29; Beyond the Plate has taken 29 downloads. Lifetime downloads now stand at 5,857",
         group: "Podcast", fmt: "int",
-        trend: [131, 77, 57, 44, 11],
-        cells: [{ v: "11", c: "−75.0%", dir: "down" }, { v: "44", c: "", dir: "flat" }],
+        trend: [77, 57, 44, 11, 7],
+        cells: [{ v: "7", c: "−36.4%", dir: "down" }, { v: "11", c: "", dir: "flat" }],
       },
     ],
   },
 
   /* ----------------------------------------------------------- WHAT WORKED */
   worked: {
-    lede: "The November 10 reel, an excerpt from the Beyond the Plate conversation with Alexandra Cerone, drew 43 interactions on 539 reach, 7.98%, with 7 comments and 3 shares, and viewers watched 9.9 of its 54 seconds on average, 18.3%, against about 12 of 88, 13.7%, for the November 6 reel. The November 13 root canal post took 592 views and the most shares of the week, 5. The 4 new pieces took 2,169 of the account’s 7,341 views.",
-    ledeClient: "The November 10 reel drew 43 interactions from 539 accounts reached, an engagement rate of 7.98%, and the November 13 root canal post was shared more than any other piece this week.",
-    /* The title is a contiguous fragment of the reel's own caption, whose first
-       line runs on to "are two very different things." */
+    lede: "The November 18 reel, a second excerpt from the Beyond the Plate conversation with Alexandra Cerone, drew 25 interactions on 476 reach, 5.25%, with 3 comments and 4 reposts; viewers watched 12.8 of its 88 seconds on average, 14.6%, and 38.0% stayed past 3 seconds. The November 20 reel with Dr. Cinzia Dinoi reached 347 and drew 4; the November 19 patient story reached 141 and drew 3. The 3 new pieces took 1,422 of the account’s 3,861 views.",
+    ledeClient: "The November 18 reel, a second excerpt from the Beyond the Plate episode, drew 25 interactions from 476 accounts reached, an engagement rate of 5.25%, and was reposted 4 times.",
+    /* The title is the reel caption's first line, verbatim. */
     hero: {
-      url: "https://www.instagram.com/reel/DfklL34hQEc/",
-      title: "Knowing what supports your health and actually being able to do it every day",
-      date: "November 10",
+      url: "https://www.instagram.com/reel/Df5k5nOBUEs/",
+      title: "Changing the way we eat is rarely as simple as knowing what is “healthy.”",
+      date: "November 18",
       format: "Reel",
       stats: [
-        { v: "914", l: "Views" },
-        { v: "539", l: "Reach" },
-        { v: "43", l: "Interactions" },
-        { v: "7.98%", l: "Engagement" },
+        { v: "695", l: "Views" },
+        { v: "476", l: "Reach" },
+        { v: "25", l: "Interactions" },
+        { v: "5.25%", l: "Engagement" },
       ],
       why:
-        "An excerpt from the latest podcast episode, Beyond the Plate, in which Alexandra Cerone explains why lasting change in daily habits comes from helping patients work through real-life barriers rather than telling them what to do. It drew 43 interactions, among them 7 comments and 3 shares, plus 1 repost. Its engagement rate, interactions divided by reach, was 7.98%, and it reached 539 accounts.",
+        "A second excerpt from the latest podcast episode, Beyond the Plate, in which Alexandra Cerone explains that lasting change starts with recognizing what you truly want to change, then moves from awareness to action and on to keeping those changes up over time. It drew 25 interactions, among them 3 comments, plus 4 reposts, and reached 476 accounts. Its engagement rate, interactions divided by reach, was 5.25%.",
     },
+    /* Every feed piece of the week gets a card (Walter flagged 2 missing on
+       November 16). Titles are each caption's first sentence, verbatim. */
     gallery: [
       {
-        url: "https://www.instagram.com/p/DfsiFqdByUJ/",
-        title: "Root canals don’t have to feel intimidating.",
-        date: "November 13", format: "Feed post", views: 592, reach: 303, interactions: 11,
+        url: "https://www.instagram.com/p/Df77hNkB8SG/",
+        title: "Sometimes, the hardest part of treatment is simply feeling comfortable enough to take that first step.",
+        date: "November 19", format: "Feed post", views: 268, reach: 141, interactions: 3,
       },
       {
-        url: "https://www.instagram.com/p/DfusU7amaje/",
-        title: "Did you know that diabetes and periodontal disease can influence one another?",
-        date: "November 14", format: "Feed post", views: 427, reach: 192, interactions: 4,
-      },
-      {
-        url: "https://www.instagram.com/p/DfxqvlThOCJ/",
-        title: "Recently, I had the opportunity to lecture at a Straumann Group educational event",
-        date: "November 15", format: "Feed post", views: 236, reach: 119, interactions: 1,
+        url: "https://www.instagram.com/reel/Df-pqHxB69P/",
+        title: "Sometimes, the fear of finding out what’s wrong is what keeps us from seeking care.",
+        date: "November 20", format: "Reel", views: 459, reach: 347, interactions: 4,
       },
     ],
     galleryNote:
-      "The November 13 post thanks a patient, Yulia, for trusting Dr. Sobol, Ruth and the team with her root canal treatment, and was shared 5 times, more than any other piece this week. The November 14 post marked World Diabetes Day by explaining how diabetes and gum disease affect each other. On November 15, Dr. El Chaar wrote about his lecture at a Straumann Group educational event on the financial side of running a dental practice. Engagement is interactions divided by reach.",
+      "The November 19 post shares a patient’s story of overcoming dental anxiety, crediting Leilani’s warm welcome and Nelly’s gentle approach to treatment. In the November 20 reel, Dr. Cinzia Dinoi reminds viewers that fear does not have to stand in the way of their health. Engagement is interactions divided by reach.",
   },
 
   /* ---------------------------------------------------------------- SOCIAL */
-  /* Drafted by Figment for November 9 – 15 from the Metricool pull, in the
+  /* Drafted by Figment for November 16 – 22 from the Metricool pull, in the
      social team’s usual voice. The social lead’s write-up follows after
      review: replace it then, and re-check any figure it changes. */
   social: {
     title: "Social",
     lede: "How Instagram performed this week, and what we will keep doing.",
     items: [
-      "The account gained 10 followers this week and stands at 3,362. It reached an average of 339 accounts a day, and 107 accounts engaged with the content.",
-      "The November 10 reel, an excerpt from the Beyond the Plate episode with Alexandra Cerone, reached 539 accounts and drew 43 interactions, among them 7 comments. Its engagement rate was 7.98%.",
-      "The feed carried the November 13 root canal post, shared 5 times; a World Diabetes Day post on November 14 on how diabetes and gum disease affect each other; and Dr. El Chaar’s November 15 post on his lecture at a Straumann Group educational event. Stories added 2,354 impressions, reaching 154 accounts on average, up from 120.",
+      "The account stands at 3,361 followers. It reached an average of 197 accounts a day, and 57 accounts engaged with the content.",
+      "The November 18 reel, a second excerpt from the Beyond the Plate episode with Alexandra Cerone, reached 476 accounts and drew 25 interactions, among them 3 comments, plus 4 reposts. Its engagement rate was 5.25%.",
+      "The November 19 post shared a patient’s story of overcoming dental anxiety, and the November 20 reel featured Dr. Cinzia Dinoi on not letting fear stand in the way of care. Stories added 542 impressions, reaching 134 accounts on average.",
     ],
     takeaway:
-      "Podcast reels draw comments: 7 on the November 10 excerpt and 14 on the November 6 episode announcement. Patient stories get shared, with the root canal post shared more than anything else this week. Podcast excerpts, patient stories and posts from Dr. El Chaar’s teaching each have a place in the mix.",
+      "The Beyond the Plate excerpts drew the strongest response in both weeks they ran: the November 10 excerpt has now drawn 44 interactions and the November 18 excerpt 25. Patient stories and doctor-led reels round out the mix.",
   },
 
   /* -------------------------------------------------------- NEEDS ATTENTION */
@@ -429,51 +415,51 @@ export const R = {
     items: [
       {
         tag: "Note",
-        title: "The new pages went live and search appearances more than doubled",
+        title: "Second week of the new pages: appearances more than doubled again",
         body:
-          "The new Doctors section (the /doctors/ hub and 6 profiles), the rebuilt service pages and the 43 V1 articles with the /dental-blog/ index went live at the start of the week. Impressions 498 to 1,089 and clicks 48 to 58, with daily impressions climbing from 94 on Monday to 281 on Sunday; the last days can still rise. The articles took 569 page impressions and 9 clicks: dry-socket-with-bone-graft 242 and 5 at 5.05, sinus-lift-long-term-side-effects 122 at 11.66, signs-of-failed-gum-graft 103 at 13.21, accidentally-blew-nose-after-sinus-lift 50 and 2. The doctor pages took 307 and 3, Dr. Edgard El Chaar’s profile 129 at 3.53. In the 90 days before the restore no article address had an impression. This is our work, so the client build states it with authorship.",
+          "Impressions 1,094 to 2,450 and clicks 58 to 60, with daily impressions between 304 and 406 all week against 94 to 286 the week before. The restored articles took 1,960 page impressions and 18 clicks on 15 pages, from 574 and 9 on 7: dry-socket-with-bone-graft 860 and 10 at 5.12, signs-of-failed-gum-graft 401 and 3 at 10.52, accidentally-blew-nose-after-sinus-lift 224 and 3 at 10.40, sinus-lift-long-term-side-effects 133 and 2. 8 articles appear for the first time, most of them far down: sinus-lift-recovery-experience 95 at 69.18, soft-tissue-graft 58 at 63.10, laser-treatment-for-gum-disease 22 at 71.68, how-painful-is-a-sinus-lift 20 at 14.15. Doctor pages 565 and 9, from 307 and 3: Dr. Edgard El Chaar’s profile 221 and 3 at 4.07, Dr. Shiloah’s 54 and 3.",
       },
       {
         tag: "Measurement",
-        title: "Position and click rate fell because the new pages enter low",
+        title: "Position and click rate fell again for the same reason",
         body:
-          "US position 4.51 to 8.24 and click rate 9.64% to 5.33%. New pages appear for informational searches far down the results: throbbing-pain-after-root-canal at 59 and foods-to-eat-after-gum-graft at 24.27, and the surgical periodontal therapy service page at 71.29. Desktop sits at 14.11 against mobile 5.99. The homepage, Locations and Our Doctors improved: 3.21 to 2.74, 3.60 to 2.94 and 4.79 to 4.67. About, Dental Services and digital dentistry slipped: 3.66 to 3.99, 3.26 to 3.56 and 2.11 to 3.41 (page positions cover all searches). Read position and click rate on the core pages until the new pages settle; the client scoreboard notes explain the drop.",
+          "US position 8.23 to 13.91 and click rate 5.30% to 2.45%. Desktop went 14.11 to 29.95 while mobile held, 5.98 to 6.33, so the deep article appearances are mostly on desktop. Core pages: homepage 2.74 to 2.71, About 3.99 to 3.67, Locations 2.94 to 3.31, Dental Services 3.56 to 4.54 (page positions cover all searches). Core pages took 877 page impressions and 33 clicks against 1,343 and 47, but 260 and 8 of last week’s were /our-doctors/, which has none this week. Keep reading position and click rate on the core pages until the articles settle.",
       },
       {
         tag: "Real gap",
-        title: "A few old addresses still land on the 404 page",
+        title: "/our-doctors/ has dropped out of GA4 and Search Console",
         body:
-          "New users on the 404 page fell from 89 to 26, on 28 views. The addresses with no page title of their own this week: /covid-19-precautions-and-preventions 3 sessions, /services/10/ridgepreservation 3, /dental-implant-services 2, and the guesses /contact, /contact-us and /pages/contact 1 each. The rest are most likely article addresses hit on November 9 before the pages went live. The restore notes list 6 more addresses with search history and no redirect yet, led by /dental-office-upper-east-side/ (416 clicks in 16 months) and /endodontists-and-periodontics-midtown-office/ (280). The Redirection plugin is installed now, so these no longer need Johana.",
+          "No landings, no views and no impressions this week, against 4 landings, 17 views and 260 impressions. /doctors/ landings rose 8 to 25 and the 404 page had only 7 new users, which fits a redirect to /doctors/. If it was unpublished without a redirect instead, its search history is being lost. Confirm, then close the doctor-hub item.",
+      },
+      {
+        tag: "Measurement",
+        title: "Short.io re-counted every week again",
+        body:
+          "The All-clicks path view now returns what Short.io called Human clicks on November 16: November 9 – 15 reads 74, its Human figure then, against the 97 published, and Human share is 100% in both weeks. Every earlier week moved: booking 13 to 6, 27 to 21, 19 to 15 and 31 to 23 for October 19 to November 9; homepage 98 to 56, 55 to 39, 68 to 57 and 58 to 43. Restated on the same-day rule, so the trend-shift guard flags both rows by design. The locked rule to report Total rather than Human clicks is moot while the 2 are equal. This week booking 7 (Midtown 4, Upper East Side 3), above only October 19 at 6, and homepage 16, the lowest of the 5 weeks; other named links 1 (/rCm2SW, a second Website link created July 21). DDS-PC links 0.",
       },
       {
         tag: "Real gap",
-        title: "2 doctor hubs are live and splitting the traffic",
-        body:
-          "The new /doctors/ hub took 47 views and 8 landings; the older /our-doctors/ page is still published and took 17 views and 4 landings. Search Console shows both: /our-doctors/ 8 clicks on 260 impressions at 4.67, /doctors/ 1 on 100 at 6.08. If /our-doctors/ is retired, a 301 to /doctors/ keeps its ranking and stops the 2 competing. The misspelled /dental-service/endodontric-treatment/ also still draws impressions (2) beside the corrected /dental-service/endodontic-treatment/ (4); check that it redirects.",
-      },
-      {
-        tag: "Note",
-        title: "Visits that land on the restored articles are almost all single page views",
-        body:
-          "99 sessions landed on article addresses, 98 of them new users, and 5 engaged; the article titles took 86 views. The pull has no source-by-landing split, but it is the same shape as last week’s old-address traffic: single page, no engagement, most likely old links, bookmarks and crawlers rather than readers. Direct engagement still rose, 8.7% to 14.5%. Search clicks on the articles, 9 this week, are the measure to watch.",
-      },
-      {
-        tag: "Note",
         title: "WordPress leftovers",
         body:
-          "/author/lbm is a live author archive (2 sessions, page title lbm), which shows an admin username; the restore redirected /author/edgard-el-chaar/ only. The Dr. Vitaliya Sobol profile’s page title has no site name, unlike the other 5 profiles. The sample page and the Hello world post recorded no views this week; unpublish them if they are still live.",
+          "/copy-of-dr-edgard-el-chaar took a landing: a live duplicate of the El Chaar profile. The Dr. Vitaliya Sobol profile’s title still has no site name (9 views). /terms-of-service (1 landing) and /pros-and-cons-of-all-on-4-dental-implants-and-factors-to-consider (3) took landings with no page title of their own, so they most likely show the 404 page. Last week’s old addresses (/covid-19-precautions-and-preventions, /services/10/ridgepreservation, /dental-implant-services, the /contact guesses and /author/lbm) took no landings this week.",
+      },
+      {
+        tag: "Note",
+        title: "Instagram had a quiet week",
+        body:
+          "Interactions 66 to 32, views 7,359 to 3,861, reach per day 340 to 197, accounts engaged 107 to 57. 2 reels, 1 post and 4 Stories went out, against 1 reel, 3 posts and 15 Stories, and Story impressions fell 2,354 to 542. The November 18 excerpt drew 25; the November 20 Dinoi reel 4, with 30.5% of viewers past 3 seconds and 4.85 seconds watched of 32. Followers down 1: 5 gained, 6 lost.",
       },
       {
         tag: "Measurement",
-        title: "Podcast downloads fell to 11 with no new episode",
+        title: "Podcast downloads 7, with no episode since October 29",
         body:
-          "Lifetime 5,839 to 5,850, and the agent report agrees, 5,833 to 5,844. Against the November 9 per-agent snapshot the split is exact: Spotify 5, Apple Podcasts 4, Unknown 1, Facebook 1, Web Browser 0. Browser downloads have gone 73, 20, 3 and 0 over 4 weeks while the apps took 4, 37, 41 and 11, so the higher October totals leaned on browser downloads that have now stopped. No episode since October 29; Beyond the Plate is at 28. The per-episode Last 7 Days column sums to 18 because its window is offset. Still worth asking Buzzsprout what the browser downloads were.",
+          "Lifetime 5,850 to 5,857, and the agent report agrees, 5,844 to 5,851. Exact split against the November 16 snapshot: Spotify 3, Apple Podcasts 2, Unknown 1, Amazon Echo 1, Web Browser 0. The per-episode export sums to 7, 124 and 728 for 7, 30 and 90 days; Buzzsprout’s dashboard reads 7, 124 and 727 (Walter). Beyond the Plate is at 29, 1 this week. No episode in the 3 full report weeks since October 29.",
       },
       {
         tag: "Note",
         title: "Last week restated",
         body:
-          "November 2 – 8 re-read on November 16. Instagram interactions 127 against 115, views 7,580 against 7,553, reach per day 388 against 387, engagement rate 4.68% against 4.25%; followers 10 gained and 8 lost against 8 and 8. The November 6 reel now reads 1,552 views, 977 reach and 84 interactions with 14 comments and 13 shares; the November 4 carousel 1,816, 665 and 43. Search impressions 498 against 496, US position 4.51 against 4.52, click rate 9.64% against 9.68%, clicks unchanged at 48. GA4 sessions 269 against 270 and direct 172 against 173; new visitors and Google unchanged at 218 and 83. Short links: homepage 68 against 67, named total 101 against 100, booking unchanged at 19; the 3 earlier weeks read the same as on November 9. Metricool now reads October 12 and 26 interactions at 167 and 279 against the 157 and 275 kept in the trend. The November 5 email was not re-read.",
+          "November 9 – 15 re-read on November 23. Instagram interactions 66 against 59, views 7,359 against 7,341, reach per day 340 against 339, engagement rate 2.77% against 2.49%; followers 14 gained and 7 lost against 12 and 6. The November 10 reel now reads 981 views, 553 reach and 44 interactions (view rate 39.4%); the posts 730, 330 and 12 (November 13), 576, 216 and 7 (November 14) and 380, 163 and 3 (November 15). Search impressions 1,094 against 1,089, US position 8.23 against 8.24, click rate 5.30% against 5.33%, clicks unchanged at 58. GA4 unchanged. Short links: every week on Short.io’s new count (above). Metricool now reads October 26 and November 2 interactions at 285 and 130 against the 275 and 127 kept in the trend. The November 5 email was not re-read.",
       },
     ],
   },
@@ -489,69 +475,75 @@ export const R = {
     lede: "4 things worth carrying into the next report.",
     items: [
       {
-        title: "New pages lift the search totals before the averages",
-        body: "The articles and doctor pages more than doubled impressions in their first week while position and click rate fell, because a new page starts far down the results. Judge them by clicks and by core-page position over 3 to 4 weeks, as the restore notes planned, not by the site averages.",
+        title: "The restored articles keep widening the site’s reach in search",
+        body: "15 articles now appear, against 7, with 1,960 page impressions and 18 clicks. Clicks come from the articles in the top 11 positions: dry socket at 5.12 took 10 on 860, and failed gum graft, blew nose and sinus lift side effects took 2 or 3 each at about 10.5. Of the 8 appearing for the first time, 6 enter beyond position 14, and none has a click yet.",
       },
       {
-        title: "Restoring the old addresses cleared most of the 404 traffic in a week",
-        body: "New users on the 404 page went 89 to 26 the week the 43 articles went live. What is left is addresses the restore did not cover, which the Redirection plugin can now handle without a server request.",
+        title: "Launch-week traffic was mostly passing through",
+        body: "In launch week 97 new users landed on article addresses and 5 engaged; this week 41 did and 17 engaged. New visitors fell 71 while engaged sessions rose 4. Read the website on engaged visits and Google visits while that settles.",
       },
       {
-        title: "Podcast reels draw comments; patient stories draw shares",
-        body: "The November 10 excerpt drew 7 comments on 539 reach and the November 6 episode announcement 14 on 977. The November 13 patient thank-you drew 5 shares on 303 reach, more than any other piece. Neither moved reach per day much: 339 against the 500 target.",
+        title: "Short.io’s counts are not stable enough to lead on",
+        body: "It has re-counted every earlier week twice in 3 weeks, between November 3 and 9 and again between November 16 and 23, and now reports only what it used to call Human clicks. Read the whole trend on the same day and treat any single reading as provisional.",
       },
       {
-        title: "Buzzsprout’s browser downloads have stopped",
-        body: "Web Browser added nothing this week after 73, 20 and 3. With the apps at 11, the total now reflects listening through apps, and it follows the episode schedule: none since October 29.",
+        title: "The new doctor pages are becoming an entry point",
+        body: "Doctor page landings went 18 to 40: the /doctors/ page 8 to 25 and Dr. Shiloah’s profile 2 to 9, and a search for his reviews took a click. The 18 includes the old /our-doctors/ page’s 4, and if /our-doctors/ now redirects, part of the hub’s rise is that traffic moving over. When a doctor features on Instagram, as Dr. Dinoi did on November 20, linking to their profile gives the post somewhere to send people.",
       },
     ] as { title: string; body: string; client?: { title: string; body: string } }[],
   },
 
   /* ------------------------------------------------------------- NEXT MOVES */
   moves: {
-    lede: "7 actions, each with the reason behind it and the number that shows whether it worked.",
+    lede: "8 actions, each with the reason behind it and the number that shows whether it worked.",
     items: [
       {
-        action: "Redirect the old addresses still landing on the 404 page",
+        action: "Confirm /our-doctors/ redirects to /doctors/",
         owner: "Figment",
-        metric: "New users reaching the 404 page under 10 a week, against 26",
-        body: "Use the Redirection plugin installed for the restore. Start with the 7 addresses with search history in the restore notes, led by /dental-office-upper-east-side/ and /endodontists-and-periodontics-midtown-office/, then /covid-19-precautions-and-preventions, /services/10/ridgepreservation and the /contact guesses. This no longer needs Johana.",
+        metric: "/our-doctors/ ends on /doctors/ in 1 hop",
+        body: "It took no landings, views or impressions this week, against 4, 17 and 260. If it redirects, close the doctor-hub item; if it was unpublished, add the 301 in the Redirection plugin today so its search history carries over.",
       },
       {
-        action: "Settle the 2 doctor hubs",
+        action: "Unpublish the duplicate El Chaar page and fix the Sobol title",
         owner: "Figment",
-        metric: "1 doctor hub in Search Console within 4 weeks",
-        body: "/doctors/ and /our-doctors/ are both live and both ranking. If /our-doctors/ is retired, 301 it to /doctors/ and point the menu there. Check that /dental-service/endodontric-treatment/ redirects to the corrected address.",
-      },
-      {
-        action: "Write titles and descriptions for the Our Doctors and digital dentistry pages",
-        owner: "Figment",
-        metric: "Our Doctors click rate above 3.7% and digital dentistry above 1 click a week, against 3.1% and 0",
-        body: "Our Doctors took 8 clicks on 260 impressions at 4.67, 3.1%, up from 1.7% but short of the target; digital dentistry 0 clicks on 63 at 3.41. Carried from last week. Settle the doctor hubs first, so the title goes on the page that stays.",
+        metric: "No copy-of or untitled doctor pages in GA4 next week",
+        body: "/copy-of-dr-edgard-el-chaar is live and took a landing. The Dr. Vitaliya Sobol profile’s title has no site name. Check /terms-of-service and /pros-and-cons-of-all-on-4-dental-implants-and-factors-to-consider, which took landings with no page title; redirect the second to the All-on-4 service page if it has no restored article.",
       },
       {
         action: "Watch the restored articles in Search Console",
         owner: "Figment",
-        metric: "Article clicks rising week on week from 9",
-        body: "Read the Pages tab filtered to the restored addresses on November 18 and December 2, as planned. The high-traffic 4 are dry socket, failed gum graft, blew nose and how painful is a sinus lift; request indexing for any not yet showing. Get the doctor review of the Blew Nose aftercare section before it draws more traffic.",
+        metric: "Article clicks rising week on week from 18",
+        body: "Read the Pages tab filtered to the restored addresses on December 2, as planned. Of the high-traffic 4, how-painful-is-a-sinus-lift appeared for the first time this week, at 14.15. Get the doctor review of the Blew Nose aftercare section, which now draws 224 impressions.",
+      },
+      {
+        action: "Write a title and description for the digital dentistry page",
+        owner: "Figment",
+        metric: "Digital dentistry back inside the top 5 and above 1 click a week",
+        body: "0 clicks on 23 impressions at 10.35, against 0 on 63 at 3.41. Carried; the Our Doctors half of this item is overtaken by the /our-doctors/ change.",
       },
       {
         action: "Tag the email links and the EEC short links with UTM parameters",
         owner: "Figment",
         metric: "Next campaign's clicks appearing as attributable sessions rather than direct",
-        body: "GA4’s Constant Contact sessions this week, 6 from 1 active user, are most likely someone working in the Constant Contact app, so email traffic to the site is still unmeasured. Tag every link that points at the site before the next send, and route its booking links through Short.io. Seventh cycle asking.",
+        body: "Email traffic to the site still cannot be measured. Tag every link that points at the site before the next send, and route its booking links through Short.io. Eighth cycle asking.",
       },
       {
         action: "Clean the email list before the next send",
         owner: "Figment",
         metric: "Bounce rate under 5% on the next campaign",
-        body: "The last campaign, November 5, did not deliver 408 of 3,376, 12.1%, the fourth campaign in a row at about 12%. With no send this week there is time to verify the list first.",
+        body: "The last campaign, November 5, did not deliver 408 of 3,376, 12.1%, the fourth campaign in a row at about 12%. No send since, so there is time to verify the list first.",
       },
       {
         action: "Book the next podcast episode and cut excerpts from it",
         owner: "Figment",
         metric: "Downloads back above 40 a week",
-        body: "Downloads were 11 with no episode since October 29, and Beyond the Plate has 28 in total. The November 10 excerpt drew 7 comments; reach per day was 339 against the 500 target. Ask Buzzsprout what the browser downloads were, now that they have stopped: 73, 20, 3 and 0 over 4 weeks.",
+        body: "Downloads were 7 with no episode since October 29. The Beyond the Plate excerpts drew the strongest Instagram response 2 weeks running, 44 and 25 interactions. Ask Buzzsprout what the browser downloads were; they have been 0 for 2 weeks.",
+      },
+      {
+        action: "Settle how short links are read",
+        owner: "Figment",
+        metric: "A short link basis that does not move between readings",
+        body: "Short.io’s All clicks now equals its Human clicks after a second re-count in 3 weeks. Decide with Walter whether to keep the same-day rule, and note where the booking and homepage links are placed so their weekly swings can be explained.",
       },
     ],
   },
@@ -561,16 +553,12 @@ export const R = {
     lede: "What we are doing next.",
     items: [
       {
-        action: "Point the remaining old addresses at live pages",
-        body: "Most old addresses now open the restored articles. A handful still show a missing page; redirecting each one sends those visitors somewhere useful.",
-      },
-      {
-        action: "Bring the 2 doctor pages together",
-        body: "The new Doctors section and the older Our Doctors page are both live. Keeping one gives Google a single page to rank.",
-      },
-      {
         action: "Follow the restored articles in Google",
-        body: "The articles began appearing in Google results in their first week. We will follow their clicks over the next month.",
+        body: "15 of the 43 articles now appear in Google results. We will follow their clicks through December.",
+      },
+      {
+        action: "Tidy the doctor pages",
+        body: "We are confirming the older Our Doctors page now leads to the new Doctors section, and removing a duplicate page.",
       },
       {
         action: "Add tracking to the email and short links",
@@ -579,6 +567,10 @@ export const R = {
       {
         action: "Review the email list before the next campaign",
         body: "Part of the list is no longer reaching people. Verifying the addresses protects delivery for everyone else and gives a clearer read on how the next campaign performs.",
+      },
+      {
+        action: "Plan the next podcast episode",
+        body: "The Beyond the Plate excerpts drew the strongest response on Instagram 2 weeks running. A new episode gives the next set.",
       },
     ],
   },
@@ -601,116 +593,120 @@ export const R = {
           ["Previous campaign", "October 28 · End of Year Benefits · 36 clicks"],
         ],
         note:
-          "No campaign went out November 9 – 15 (Walter, November 16). The November 5 figures are as read from the Reporting tab on November 9 and were not re-read this week. Rates are calculated on delivered mail. Confirmed open rates so far: 12.3% August 1, 11.8% October 19, 11.5% October 28 and 10.0% November 5. GA4 recorded 6 Constant Contact sessions this week, against 2, all from app.constantcontact.com with 1 active user and no new users: most likely 1 person working in the Constant Contact app, not email readers. The row is left out of the client website panel. Bounces 408 of 3,376 on November 5, 12.1%, carried in the internal sections rather than shown as a row.",
+          "No campaign went out November 16 – 22 (Walter, November 23: the last email was November 5). The November 5 figures are as read from the Reporting tab on November 9 and were not re-read. Rates are calculated on delivered mail. Confirmed open rates so far: 12.3% August 1, 11.8% October 19, 11.5% October 28 and 10.0% November 5. GA4 recorded 2 sessions from campaignlp.constantcontact.com, a Constant Contact landing page, both engaged, and none from app.constantcontact.com (6 the week before). The screenshot Walter sent on November 23 was the NYCDS Veterans Day email (3,768 sends, 32 clicks, 242 bounces), not EEC’s. Bounces 408 of 3,376 on November 5, 12.1%, carried in the internal sections rather than shown as a row.",
         noteClient:
-          "Constant Contact. No campaign went out this week, so the figures shown are for the most recent campaign, the November 5 Veterans Day email, as reported last week. Rates are calculated on delivered mail rather than on sends. Confirmed opens, where someone actually opened the message, are the reliable figure; all opens also counts mail clients that load images automatically.",
+          "Constant Contact. No campaign went out this week, so the figures shown are for the most recent campaign, the November 5 Veterans Day email, as reported earlier. Rates are calculated on delivered mail rather than on sends. Confirmed opens, where someone actually opened the message, are the reliable figure; all opens also counts mail clients that load images automatically.",
       },
       {
         id: "links",
         title: "Short links",
         rows: [
-          ["Homepage link", "58 · from 68"],
-          ["Booking · Midtown", "17 · from 13"],
-          ["Booking · Upper East Side", "14 · from 6"],
-          ["Booking total", "31 · from 19"],
-          ["Other named links", "8 · from 14"],
-          ["Named links total", "97 · from 101"],
+          ["Homepage link", "16 · from 43"],
+          ["Booking · Midtown", "4 · from 12"],
+          ["Booking · Upper East Side", "3 · from 11"],
+          ["Booking total", "7 · from 23"],
+          ["Other named links", "1 · from 8"],
+          ["Named links total", "24 · from 74"],
         ],
-        note: "Short.io API pull, November 16, 7:53 AM: the Path view, All clicks, with the catch-all /* filtered out in the query. No /* row came back, and the 6 listed paths sum to 97, which is every click on the domain. Every week in the scoreboard trend was read the same morning: November 2 – 8 now reads homepage 68 against 67 and named total 101 against 100, booking unchanged at 19; October 12 – November 1 read exactly as on November 9. The 2 DDS-PC booking links on nycdentalsmileteam.short.gy took none in either week. Other named links: /OvWrQg 5, the YouTube video created November 6; /website, the Instagram bio link, 2; /ddspc 1; /qXg05i, the Veterans Day nomination form, 0 against 2. Human clicks 74 of 97, 76%, against 86 of 101. No link carries UTM parameters.",
+        note: "Short.io API pull, November 23, 9:13 AM: the Path view, All clicks, with the catch-all /* filtered out in the query. No /* row came back, and the 4 listed paths sum to 24, which is every click on the domain. Short.io re-counted every earlier week between November 16 and 23, and its All clicks now equal what it reported as Human clicks: November 9 – 15 reads 74 against the 97 published (booking 23 against 31, homepage 43 against 58), which was exactly its Human figure on November 16. Human share is 100% in both weeks. Every week in the trend was read the same morning. The 2 DDS-PC booking links took none in either week. Other named links: /rCm2SW, a second Website link created July 21, 1; /OvWrQg, /website and /ddspc 0, against 5, 2 and 1. No link carries UTM parameters.",
         noteClient:
-          "Counts clicks on the practice’s named short links. Every week shown was read on the same day, so the figures compare directly. The booking links are the most reliable figures here, because they are the ones a person reaches on purpose.",
+          "Counts clicks on the practice’s named short links. Short.io changed how it counts clicks and applied the change to every earlier week, which lowered each week’s figure, so all 5 weeks shown were read on the same day and compare directly.",
       },
       {
         id: "website",
         title: "Website",
         rows: [
-          ["Sessions", "306 · from 269"],
-          ["New visitors", "252 · from 218"],
-          ["Direct visits", "200 · from 172"],
-          ["Direct visitors engaged", "14.5% · 7 seconds average · from 8.7% and 3 seconds"],
-          ["Visits from Google search", "78 · from 83"],
-          ["Google visitors engaged", "69.2% · 68 seconds average · from 60.2% and 57 seconds"],
-          ["Visits from the Instagram bio link", "4 · from 1"],
-          ["Busiest day", "November 12 · 68 new visitors"],
-          ["Landing pages", "60 · from 46"],
-          ["Homepage landings", "112 · from 116"],
-          ["Doctor page landings", "18 · from 10 · includes the new Doctors pages"],
-          ["Views of the restored articles", "86 · new this week"],
-          ["Desktop / mobile", "77% / 23% · from 82% / 18%"],
+          ["Sessions", "230 · from 306"],
+          ["New visitors", "181 · from 252"],
+          ["Visits that engaged", "101 · from 97"],
+          ["Direct visits", "114 · from 200"],
+          ["Direct visitors engaged", "15.8% · 9 seconds average · from 14.5% and 7 seconds"],
+          ["Visits from Google search", "86 · from 78"],
+          ["Google visitors engaged", "74.4% · 52 seconds average · from 69.2% and 68 seconds"],
+          ["Visits from Bing and Yahoo", "15 · from 4"],
+          ["Visits from the Instagram bio link", "2 · from 4"],
+          ["Busiest day", "November 16 · 37 new visitors"],
+          ["Landing pages", "38 · from 60"],
+          ["Homepage landings", "108 · from 112"],
+          ["Doctor page landings", "40 · from 18"],
+          ["Engaged visits starting on a restored article", "17 · from 5"],
+          ["Desktop / mobile", "66% / 34% · from 77% / 23%"],
         ],
         note:
-          "GA4 Data API pull for the Dr Edgar El Chaar property, November 16, 7:53 AM, with our own traffic filtered out of every report and November 2 – 8 re-read in the same run: sessions 269 against the 270 reported and direct 172 against 173, everything else unchanged. New users on the 404 page 26 against 89 (28 views), the week the 43 articles went live at their old addresses; leave them out and new visitors read 226 against 129. The articles took 86 views across 29 titles, and 99 sessions landed on article addresses with 5 engaged. Doctor page landings are /doctors/ 8, 5 of its profiles 6 and /our-doctors/ 4, against /our-doctors/ 10 the week before; the new doctor titles took 86 views, the hub 47, and the Our Doctors page 17. Engaged-visit seconds are engagement time divided by sessions: direct 6.7, Google 67.8. Engagement time per active user 29.1 seconds against 27.6. Desktop and mobile shares are of active users. Landings count sessions that started on the page; the pull’s printout still shows the page views those sessions went on to make, 277 for the homepage. Landing pages are counted without (not set). Spam referrals are excluded.",
+          "GA4 Data API pull for the Dr Edgar El Chaar property, November 23, 9:14 AM, with our own traffic filtered out of every report and November 9 – 15 re-read in the same run: unchanged. New users on the 404 page 7 against 26. Article landings 41 sessions on 18 addresses, 41 new users, 17 engaged, against 98, 97 and 5 on the same basis (99, 98 and 5 as reported last week); the article titles took 44 views against 86. /pros-and-cons-of-all-on-4-dental-implants-and-factors-to-consider took 3 landings with no page title of its own, so it is counted out of the articles. Doctor page landings are /doctors/ 25 and 4 of its profiles 15 (Dr. Shiloah 9, Dr. El Chaar 4, Dr. Castillo 1, Dr. Sobol 1), against 18 including /our-doctors/ 4; /our-doctors/ has no landings or views this week. The doctor titles took 105 views, the hub 63, Dr. Shiloah 18. Bing 12 sessions with 9 engaged at 79 seconds, Yahoo 3; the week before Bing 4. Engaged-visit seconds are engagement time divided by sessions: direct 9.5, Google 51.8. Engagement time per active user 33.9 seconds against 29.1. Desktop and mobile shares are of active users. Landings count sessions that started on the page; the pull’s printout still shows page views, 204 for the homepage. Landing pages are counted without (not set) and the blank row. Spam referrals are excluded.",
         noteClient:
-          "At the start of the week we launched the new Doctors section and the rebuilt service pages, and restored 43 articles from the practice’s previous website. The articles took 86 views in their first days, and visits that began on a doctor page rose to 18 from 10. Visits from Google search averaged 68 seconds against 57, and 54 of the 78 engaged with the site.",
+          "Visits from Google search rose to 86, and 74% of them engaged with the site. Doctor pages were the starting page for 40 visits, against 18, with the Doctors page at 25, and visits that began on a restored article were more engaged: 17, against 5. Bing and Yahoo sent 15 search visits, up from 4.",
       },
       {
         id: "instagram",
         title: "Instagram",
         rows: [
-          ["Interactions", "59 · from 127"],
-          ["Reach per day", "339 · from 388"],
-          ["Engagement rate", "2.49% · from 4.68%"],
-          ["Views", "7,341 · from 7,580"],
-          ["Accounts engaged", "107 · from 183"],
-          ["Followers", "3,362 · from 3,352"],
-          ["Reels", "1 · 914 views · 539 reach · 43 interactions"],
-          ["Feed posts", "3 · 1,255 views · 205 average reach · 16 interactions"],
-          ["Reels, week before", "1 · 1,552 views · 977 reach · 84 interactions"],
-          ["Feed posts, week before", "1 · 1,816 views · 665 reach · 43 interactions"],
-          ["Stories", "15 · 2,354 impressions · 154 average reach · from 12, 1,494 and 120"],
-          ["Published", "1 reel · 3 feed posts · 15 Stories"],
+          ["Interactions", "32 · from 66"],
+          ["Reach per day", "197 · from 340"],
+          ["Engagement rate", "2.32% · from 2.77%"],
+          ["Views", "3,861 · from 7,359"],
+          ["Accounts engaged", "57 · from 107"],
+          ["Followers", "3,361 · from 3,362"],
+          ["Reels", "2 · 1,154 views · 412 average reach · 29 interactions"],
+          ["Feed posts", "1 · 268 views · 141 reach · 3 interactions"],
+          ["Reels, week before", "1 · 981 views · 553 reach · 44 interactions"],
+          ["Feed posts, week before", "3 · 1,686 views · 236 average reach · 22 interactions"],
+          ["Stories", "4 · 542 impressions · 134 average reach · from 15, 2,354 and 154"],
+          ["Published", "2 reels · 1 feed post · 4 Stories"],
         ],
         note:
-          "Metricool API pull for brand DDS PC, November 16, 7:53 AM, with November 2 – 8 re-read and restated in full the same morning. Account figures are window-scoped: 7,341 views covers every piece viewed during the week, against the 2,169 the 4 new pieces took (914 + 592 + 427 + 236). Story impressions are a different unit and are not added in. Engagement rate is interactions on posts and reels divided by daily reach summed over the week: 59 against 2,373 this week and 127 against 2,713 the week before. Interactions reconcile as 43 on the reel and 11, 4 and 1 on the posts; the week before as 84 on the November 6 reel and 43 on the November 4 carousel, all read today through the Metricool connector. The November 10 reel ran 54 seconds, held 39.7% of viewers past 3 seconds against 38.4% on the November 6 reel, and averaged 9.9 seconds watched of 54, 18.3%, against about 12 of 88, 13.7%, for the November 6 reel. Its 43 interactions are 33 likes, 7 comments and 3 shares, plus 1 repost not counted in interactions. Stories from the Metricool connector: 4 on November 10, 4 on November 11, 6 on November 13 and 1 on November 15. Followers: the account total rose 10, 3,352 to 3,362, while Metricool reports 12 gained and 6 lost. No paid promotion on Instagram in either week: every Metricool paid column is empty. Walter has not yet confirmed whether any other paid campaign ran.",
+          "Metricool API pull for brand DDS PC, November 23, 9:14 AM, with November 9 – 15 re-read and restated in full the same morning. Account figures are window-scoped: 3,861 views covers every piece viewed during the week, against the 1,422 the 3 new pieces took (695 + 459 + 268). Story impressions are a different unit and are not added in. Engagement rate is interactions on posts and reels divided by daily reach summed over the week: 32 against 1,381 this week and 66 against 2,379 the week before. Interactions reconcile as 25 and 4 on the reels and 3 on the post; the week before as 44 on the November 10 reel and 12, 7 and 3 on the posts, all read today through the Metricool connector. The November 18 reel ran 88 seconds, held 38.0% of viewers past 3 seconds and averaged 12.8 seconds watched, 14.6% of its length; its 25 interactions are 22 likes and 3 comments, plus 4 reposts. The November 20 reel ran 32 seconds, 30.5% past 3 seconds, 4.85 seconds watched; 3 likes and 1 share. Stories from the Metricool connector: 1 each on November 17, 18, 19 and 20. Followers 3,362 to 3,361, 5 gained and 6 lost. No paid advertising ran (Walter, November 23), and every Metricool paid column is empty.",
         noteClient:
-          "Account totals come from Metricool’s account-level figures, the same source every week, which keeps the comparison between weeks consistent. Figures count what happened during the 7 days of the report, and the account’s views cover every piece viewed in the week, not only the pieces published in it. Engagement rate is interactions divided by the week’s total reach, meaning average daily reach multiplied by 7. Figures for the week before were read again this week and include responses that arrived after last week’s report. No paid promotion ran on Instagram in either week.",
+          "Account totals come from Metricool’s account-level figures, the same source every week, which keeps the comparison between weeks consistent. Figures count what happened during the 7 days of the report, and the account’s views cover every piece viewed in the week, not only the pieces published in it. Engagement rate is interactions divided by the week’s total reach, meaning average daily reach multiplied by 7. Figures for the week before were read again this week and include responses that arrived after last week’s report. No paid advertising ran this week.",
       },
       {
         id: "search",
         title: "Search",
         rows: [
-          ["Average position", "8.24 · from 4.51 · US only"],
-          ["Clicks", "58 · from 48"],
-          ["Click rate", "5.33% · from 9.64%"],
-          ["Impressions", "1,089 · from 498"],
-          ["edgard el chaar", "position 1.65 · from 1.90 · 5 clicks"],
-          ["dr edgard el chaar", "position 1.43 · from 1.57 · 2 clicks"],
-          ["jonathan shiloah", "position 9.00 · 2 clicks"],
-          ["dr cinzia dinoi", "position 5.00 · 1 click"],
-          ["vitaliya sobol", "position 6.00 · 1 click"],
-          ["dry socket with bone graft", "position 2.00 · 2 clicks"],
-          ["Mobile", "30 clicks · 719 impressions · position 5.99 · all searches"],
-          ["Desktop", "28 clicks · 359 impressions · position 14.11 · all searches"],
-          ["Homepage", "31 clicks · 364 impressions · position 2.74"],
-          ["Our Doctors", "8 clicks · 260 impressions · position 4.67"],
-          ["Article: dry socket with bone graft", "5 clicks · 242 impressions · position 5.05"],
-          ["Locations", "5 clicks · 223 impressions · position 2.94"],
-          ["Doctors", "1 click · 100 impressions · position 6.08"],
-          ["Restored articles", "9 clicks · 569 impressions · 7 of the 43 so far"],
+          ["Average position", "13.91 · from 8.23 · US only"],
+          ["Clicks", "60 · from 58"],
+          ["Click rate", "2.45% · from 5.30%"],
+          ["Impressions", "2,450 · from 1,094"],
+          ["edgard el chaar", "position 1.19 · from 1.65 · 5 clicks"],
+          ["edgard el chaar dds pc", "position 1.00 · from 1.50 · 1 click"],
+          ["dry socket with bone graft", "position 2.27 · 3 clicks"],
+          ["dry socket after tooth extraction and bone graft", "position 2.50 · 2 clicks"],
+          ["sinus lift long-term side effects", "position 8.40 · 1 click"],
+          ["jonathan shiloah, dds reviews", "position 6.00 · 1 click"],
+          ["Mobile", "25 clicks · 1,736 impressions · position 6.33 · all searches"],
+          ["Desktop", "35 clicks · 701 impressions · position 29.95 · all searches"],
+          ["Homepage", "27 clicks · 308 impressions · position 2.71"],
+          ["Article: dry socket with bone graft", "10 clicks · 860 impressions · position 5.12"],
+          ["Locations", "5 clicks · 200 impressions · position 3.31"],
+          ["Dr. Edgard El Chaar", "3 clicks · 221 impressions · position 4.07"],
+          ["Dr. Jonathan Shiloah", "3 clicks · 54 impressions · position 6.83"],
+          ["Doctors", "2 clicks · 205 impressions · position 5.93"],
+          ["Restored articles", "18 clicks · 1,960 impressions · 15 of the 43 so far"],
+          ["Doctor pages", "9 clicks · 565 impressions"],
         ],
         note:
-          "Search Console API pull, November 16, 7:53 AM, with November 2 – 8 re-read the same morning: impressions 498 against the 496 reported, click rate 9.64% against 9.68%, US position 4.51 against 4.52, clicks unchanged at 48. Totals come from the daily rows, the Chart.csv figures, and the device split confirms them: 30 + 28 + 0 = 58 clicks on 719 + 359 + 11 = 1,089 impressions, tablets included. The headline position is weighted by impressions on the US-filtered daily rows, 51 clicks on 846 impressions; device and page positions cover all searches. Daily impressions 94, 104, 97, 135, 125, 253 and 281, Monday to Sunday; the last days can still rise. Page figures are per page and are not summed against the site total: the 7 restored articles with impressions took 569 and 9 clicks, the doctor pages 307 and 3. The query sample withholds 62% of clicks and 66% of impressions. el chaar hours drew 34 impressions at 1.50 and no clicks, most likely answered by the business listing in the results. Our Doctors 8 clicks on 260 impressions, 3.1%, against 6 on 354; digital dentistry 0 on 63 at 3.41. Name searches not shown as rows: edgar el chaar 1.71 from 1.14 with 4 clicks, dr el chaar 1.71 from 1.25 with 2 clicks; the doctor-name rows replace them.",
+          "Search Console API pull, November 23, 9:14 AM, with November 9 – 15 re-read the same morning: impressions 1,094 against the 1,089 reported, click rate 5.30% against 5.33%, US position 8.23 against 8.24, clicks unchanged at 58. Totals come from the daily rows, the Chart.csv figures, and the device split confirms them: 35 + 25 + 0 = 60 clicks on 701 + 1,736 + 13 = 2,450 impressions, tablets included. The headline position is weighted by impressions on the US-filtered daily rows, 52 clicks on 1,819 impressions; device and page positions cover all searches. Daily impressions 351, 406, 334, 354, 346, 304 and 355, Monday to Sunday; daily clicks 16, 12, 8, 8, 8, 4 and 4. Page figures are per page and are not summed against the site total: 15 restored articles took 1,960 and 18 clicks, the 7 doctor pages 565 and 9. The query sample withholds 70% of clicks and 63% of impressions. Name searches not shown as rows: dr el chaar 2.19 from 1.71 with 2 clicks, edgar el chaar 1.50 with 0 clicks against 4, jonathan shiloah 24 impressions at 6.79 with 0 clicks against 2. el chaar hours 48 impressions at 1.67, no clicks. /our-doctors/ has no impressions this week, against 260. Digital dentistry 0 clicks on 23 at 10.35.",
         noteClient:
-          "Totals come from Search Console’s daily figures. Google keeps processing search data for several days, so the most recent days are the least settled. Average position covers US searches only; lower is better. The new doctor pages and the restored articles began appearing in results this week, so the site showed up far more often. New pages usually enter further down the results than searches for the practice name, which is why the average position number is higher this week.",
+          "Totals come from Search Console’s daily figures. Google keeps processing search data for several days, so the most recent days are the least settled. Average position covers US searches only; lower is better. 15 of the 43 restored articles and all of the new doctor pages now appear in results, so the site showed up far more often. New pages usually enter further down the results than searches for the practice name, which is why the average position number is higher this week. Page figures are counted per page, so they can add up to more than the site total.",
       },
       {
         id: "podcast",
         title: "Podcast",
         rows: [
-          ["Downloads this week", "11"],
-          ["Through web browsers", "0 · from 3"],
-          ["Through everything else", "11 · from 41"],
-          ["The week before", "44"],
-          ["Last 30 days", "245"],
-          ["Last 90 days", "783"],
-          ["Lifetime downloads", "5,850"],
+          ["Downloads this week", "7"],
+          ["Through web browsers", "0 · from 0"],
+          ["Through everything else", "7 · from 11"],
+          ["The week before", "11"],
+          ["Last 30 days", "124"],
+          ["Last 90 days", "728"],
+          ["Lifetime downloads", "5,857"],
           ["Episodes published", "52"],
-          ["Most recent episode", "October 29 · Beyond the Plate · 28 downloads"],
+          ["Most recent episode", "October 29 · Beyond the Plate · 29 downloads"],
           ["Previous episode", "September 30 · Biology Always Wins · 28 downloads"],
-          ["New York share", "551 of 5,844 located downloads · 9.4%"],
+          ["New York share", "551 of 5,851 located downloads · 9.4%"],
         ],
         note:
-          "This week’s 11 is lifetime downloads rising from 5,839 on November 9 to 5,850 on November 16, the same method as previous weeks. Buzzsprout’s app report agrees exactly: its cumulative total rose 5,833 to 5,844, also 11. Against the full per-agent snapshot kept on November 9 the split is exact: Spotify 5, Apple Podcasts 4, Unknown 1, Facebook 1, Web Browser 0. Browser downloads went 73, 20, 3 and 0 over the last 4 weeks. The per-episode Last 7 Days column sums to 18 because that window is offset from the report week. No new episode: 52 published, with Beyond the Plate (October 29) at 28 all time and 4 in the last 7 days. 30 and 90 days from the per-episode export, 245 and 783. New York 551 of 5,844 located downloads, from 551 of 5,833. The new per-agent snapshot is in the cycle ledger.",
+          "This week’s 7 is lifetime downloads rising from 5,850 on November 16 to 5,857 on November 23, the same method as previous weeks, and Buzzsprout’s dashboard shows 5,857 (Walter). The app report agrees: its cumulative total rose 5,844 to 5,851, also 7. Against the November 16 per-agent snapshot the split is exact: Spotify 3, Apple Podcasts 2, Unknown 1, Amazon Echo 1, Web Browser 0. 30 and 90 days from the per-episode export, 124 and 728; the dashboard reads 124 and 727. No new episode: 52 published, with Beyond the Plate (October 29) at 29 all time and 1 in the last 7 days. New York 551 of 5,851 located downloads. The new per-agent snapshot is in the cycle ledger.",
         noteClient:
           "Buzzsprout reports downloads over the most recent 7, 30 and 90 days. This week’s figure is the change in the lifetime total between 2 readings a week apart. The 30 and 90 day figures are summed from Buzzsprout’s episode report, the same source every week, and can differ a little from its dashboard. Buzzsprout also splits downloads by the software that requested them; that split varies a lot from week to week, so it is shown here rather than relied on. The most recent episode, Beyond the Plate, went out October 29.",
       },
@@ -719,16 +715,17 @@ export const R = {
         title: "How this was measured",
         rows: [],
         faq: [
-          { q: "What the report covers", a: "November 9 to 15, 2026, 7 full days, Monday to Sunday, compared with November 2 to 8. Both weeks are the same length, so every comparison is direct." },
-          { q: "What the trend lines show", a: "Each measure over the last 5 weeks, from October 12 to 18 through this week. Earlier weeks are shown as first reported, the week before as read again this week, and every short link week as read on November 16. The line shows the shape; the values are in each line’s label and in the detail panels." },
-          { q: "Why last week’s figures differ from last week’s report", a: "Instagram, search, website and short link figures for November 2 to 8 were read again on November 16. Instagram posts keep gathering responses for days after they go out, which moved last week’s interactions from 115 to 127 and views from 7,553 to 7,580. Search appearances moved from 496 to 498 and website sessions from 270 to 269. The homepage short link reads 68 rather than 67. Podcast downloads are not read again, because they are measured as the change in a lifetime counter between 2 readings." },
+          { q: "What the report covers", a: "November 16 to 22, 2026, 7 full days, Monday to Sunday, compared with November 9 to 15. Both weeks are the same length, so every comparison is direct." },
+          { q: "What the trend lines show", a: "Each measure over the last 5 weeks, from October 19 to 25 through this week. Earlier weeks are shown as last reported, the week before as read again this week, and every short link week as read on November 23. The line shows the shape; the values are in each line’s label and in the detail panels." },
+          { q: "Why last week’s figures differ from last week’s report", a: "Instagram, search and short link figures for November 9 to 15 were read again on November 23. Instagram posts keep gathering responses for days after they go out, which moved last week’s interactions from 59 to 66 and views from 7,341 to 7,359. Search appearances moved from 1,089 to 1,094. Short.io changed how it counts clicks and applied the change to every earlier week, which lowered each week’s figure; all 5 weeks shown use the new count and were read on the same day. The week before now reads 23 booking clicks rather than 31, and 43 homepage clicks rather than 58. Website figures read the same. Podcast downloads are not read again, because they are measured as the change in a lifetime counter between 2 readings." },
           { q: "Why Instagram shows different view counts than this report", a: "Every Instagram figure here comes from Metricool, the same source every week, which is what makes the week-to-week comparisons hold. Instagram's own app reports its own totals and they do not match: on November 2 the October 28 reel read 12.6K in the app against 11.32K in Metricool. 2 things cause that. The report’s account figures count what happened inside the 7 days, while the app counts everything since a piece went up, so the app climbs away from the report over time. Beyond that the 2 platforms count a view differently, and neither publishes how. The report stays with Metricool rather than mixing sources." },
           { q: "How engagement rate is calculated", a: "Interactions divided by the week’s total reach, meaning the share of people who saw something and responded to it. Total reach is the average daily reach multiplied by 7, so it will not match interactions divided by the daily figure shown on the scoreboard. It is not calculated against follower count, which would make it look higher than it is." },
+          { q: "Why visits from Google differ from search clicks", a: "Search clicks come from Search Console and count clicks on Google’s results. Visits from Google search come from Google Analytics, which can also credit Google with a later visit from someone who came from a Google search earlier. The 2 systems count differently, so the figures do not match." },
           { q: "What counts as an engaged visit", a: "Google Analytics counts a visit as engaged if it lasts at least 10 seconds, views a second page, or completes a key action." },
           { q: "How email open and click rates are calculated", a: "On mail that was delivered, not on the number sent, because the 2 differ whenever part of a list no longer reaches people. Opens are reported twice. A confirmed open means someone opened the message. Most mail clients now load images automatically, which registers as an open whether or not anyone read it, and those are counted separately as proxy opens. The confirmed figure is the one to work from." },
           { q: "How search position is calculated", a: "Averaged across the week’s US searches, weighted by how often the site appeared each day. Lower is better: a position of 1 is the top result. When new pages begin to appear in results they usually enter further down, which can raise the average position number in the same week that appearances and clicks rise." },
           { q: "How short link clicks are counted", a: "Clicks on the practice’s named short links. Clicks on addresses that are not one of the practice’s links are left out. Short.io can revise its counts for earlier weeks, so every week in the trend is read on the same day. The booking and homepage links existed in all 5 weeks and compare directly." },
-          { q: "What is not in this report", a: "No paid promotion ran on Instagram in either week, and no email campaign went out this week. Facebook figures are not reported because Meta retired the metric behind post views in June 2026." },
+          { q: "What is not in this report", a: "No paid advertising ran this week, and no email campaign went out. Facebook figures are not reported because Meta retired the metric behind post views in June 2026." },
         ],
         note: "Every figure in this report is carried from a source pull or is arithmetic on 2 figures already present. Nothing is estimated.",
       },
