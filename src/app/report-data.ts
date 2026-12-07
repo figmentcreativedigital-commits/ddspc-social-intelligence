@@ -113,21 +113,22 @@ export const has = (id: string) => NAV.some((n) => n.id === id);
    EVERY FIGURE HERE IS CLIENT-VISIBLE, in both builds — `figures` and
    `figureNote` are not variant-filtered. Only `internalNote` is.
 
-   This week leads on search: 39 of the 43 restored articles now appear in
-   Google results, and appearances nearly doubled. Instagram fell back after
-   the Thanksgiving week and stays out of the masthead. */
+   This week leads on the website: more visits came from Google search, and
+   more began on the doctor pages (Walter chose this over leading on the
+   restored articles, December 7). Instagram fell back after the Thanksgiving
+   week and stays out of the masthead. */
 const LEAD = {
-  kicker: "Search",
-  headline: "39 of the 43 restored articles now appear in Google results.",
-  deck: "Google showed the site 4,914 times this week, up from 2,685, as the restored articles began appearing for many more searches. On the website, visits from Google search rose to 88 from 79, and visits that began on the doctor pages rose to 42 from 29.",
+  kicker: "Website",
+  headline: "More visits came from Google search this week.",
+  deck: "Visits from Google search rose to 88 from 79, and visits that began on the doctor pages rose to 42 from 29. Google showed the site 4,914 times, up from 2,685.",
   figures: [
-    { v: "4,914", l: "Appearances in Google" },
     { v: "88", l: "Visits from Google search" },
-    { v: "39", l: "Restored articles in Google results" },
+    { v: "42", l: "Visits starting on the doctor pages" },
+    { v: "4,914", l: "Appearances in Google" },
   ],
-  figureNote: "Against 2,685, 79 and 17 the week before.",
+  figureNote: "Against 79, 29 and 2,685 the week before.",
   internalNote:
-    "Search leads: restored articles in results 17 to 39 (24 not there the week before, 2 dropped out), impressions 2,685 to 4,914, clicks 55 to 58, Google visits 79 to 88. US position 29.71 to 52.89 as the new articles entered far down (the query periodontal therapy 369 impressions at 94.55); weighted by impressions the articles went 29.20 to 52.73, the 15 in results both weeks 29.20 to 33.15, and every other page together 8.63 to 9.04. Name searches back near the top: edgard el chaar 16.82 to 1.50 with 5 clicks. Doctor page landings 29 to 42, engaged sessions 82 to 86. Instagram fell back: interactions 180 to 22, reach per day 592 to 176, views 7,495 to 3,710, with 1 reel and 1 post against 3 reels and 1 post; followers up 10. Booking short links 45 to 23, homepage link 9 to 17. Podcast 3. No email, no paid advertising.",
+    "Website leads the masthead (Walter’s choice): Google visits 79 to 88, doctor page landings 29 to 42, impressions 2,685 to 4,914. Restored articles in results 17 to 39 (24 not there the week before, 2 dropped out), search clicks 55 to 58. US position 29.71 to 52.89 as the new articles entered far down (the query periodontal therapy 369 impressions at 94.55); weighted by impressions the articles went 29.20 to 52.73, the 15 in results both weeks 29.20 to 33.15, and every other page together 8.63 to 9.04. Name searches back near the top: edgard el chaar 16.82 to 1.50 with 5 clicks. Doctor page landings 29 to 42, engaged sessions 82 to 86. Instagram fell back: interactions 180 to 22, reach per day 592 to 176, views 7,495 to 3,710, with 1 reel and 1 post against 3 reels and 1 post; followers up 10. Booking short links 45 to 23, homepage link 9 to 17. Podcast 3. No email, no paid advertising.",
 };
 
 /* --------------------------------------------------------------- THE BRIEF */
