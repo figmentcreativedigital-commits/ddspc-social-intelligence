@@ -32,6 +32,15 @@
      November 9 – December 6 read the same as on December 7, so no week was
      restated and both short link rows pass the trend-shift guard.
 
+   COLLAB POST (Walter, December 14). The December 7 veterans giveaway post
+     (https://www.instagram.com/p/DgqSmvYJGhl/) is a collab post with NYC
+     Dental Smiles. Metricool lists it only under brand NYCDS (6338794), read
+     December 14 at 605 views, 287 reach and 7 interactions (4 likes, 3
+     shares); DDS PC's posts list is empty for the week. Walter chose to show
+     it as a gallery card and a detail row with its own figures and to leave
+     the DDS PC totals unchanged (they never include it); the Yomi reel stays
+     the hero. The same post leads the NYCDS report.
+
    THIS WEEK. Google released a spam update December 8, complete December
      9; the December core update, announced November 24, has not started.
      Walter confirmed that no email and no paid advertising ran December 7 –
@@ -127,7 +136,7 @@ const LEAD = {
   ],
   figureNote: "Against 4,914, 86 and 17 the week before.",
   internalNote:
-    "Search leads the masthead: impressions 4,914 to 5,504, the most of the 5 weeks; US position 52.89 to 51.33; name searches at the top (edgard el chaar 6 clicks at 1.65, dr el chaar 3 at 1.33, edgar el chaar 3 at 1.44). But clicks 58 to 49 and click rate 1.18% to 0.89%: by page, the lost clicks were the restored articles (15 to 9, on more impressions, 4,285 to 4,921), the doctor pages (9 to 5) and Locations (10 to 7); the homepage took 28 against 27 though its position slipped 7.06 to 12.89, and Locations 9.80 to 13.20. Google visits 88 to 67. The new-visitor rise, 205 to 257, came from direct (direct new users 143 to 191, 26 of 201 sessions engaged, 5 seconds of engagement on average), mostly desktop; 67 new visitors on December 7; engaged visits 86 to 91. Instagram: 1 reel, no feed post; interactions 29 to 7, reach per day 176 to 97, views 3,745 to 2,354, followers flat at 3,380. Booking short links 23 to 12, homepage link 17 to 27. Podcast 4, 3 of them to Beyond the Plate. No email, no paid advertising.",
+    "Search leads the masthead: impressions 4,914 to 5,504, the most of the 5 weeks; US position 52.89 to 51.33; name searches at the top (edgard el chaar 6 clicks at 1.65, dr el chaar 3 at 1.33, edgar el chaar 3 at 1.44). But clicks 58 to 49 and click rate 1.18% to 0.89%: by page, the lost clicks were the restored articles (15 to 9, on more impressions, 4,285 to 4,921), the doctor pages (9 to 5) and Locations (10 to 7); the homepage took 28 against 27 though its position slipped 7.06 to 12.89, and Locations 9.80 to 13.20. Google visits 88 to 67. The new-visitor rise, 205 to 257, came from direct (direct new users 143 to 191, 26 of 201 sessions engaged, 5 seconds of engagement on average), mostly desktop; 67 new visitors on December 7; engaged visits 86 to 91. Instagram: 1 reel of its own and no post (the December 7 veterans giveaway post, a collab post with NYC Dental Smiles (605 views, 287 reach, 7 interactions), is counted on that account, not in these totals); interactions 29 to 7, reach per day 176 to 97, views 3,745 to 2,354, followers flat at 3,380. Booking short links 23 to 12, homepage link 17 to 27. Podcast 4, 3 of them to Beyond the Plate. No email, no paid advertising.",
 };
 
 /* --------------------------------------------------------------- THE BRIEF */
@@ -161,11 +170,11 @@ const BRIEF_INTERNAL: BriefItem[] = [
   },
   {
     role: "What softened",
-    text: "Search clicks 58 to 49, click rate 1.18% to 0.89%, Google visits 88 to 67. The homepage 7.06 to 12.89 and Locations 9.80 to 13.20 (all searches), against 3.21 and 3.57 on November 2 – 8. Article clicks 15 to 9. Doctor page landings 42 to 33, doctor titles 122 to 72 views. The new-visitor rise came from direct: direct new users 143 to 191, 26 of 201 sessions engaged, 5 seconds of engagement on average; 67 new visitors on December 7. Instagram: 1 reel and no feed post; interactions 29 to 7, reach per day 176 to 97, views 3,745 to 2,354, engagement rate 2.35% to 1.03%, followers flat. Booking short links 23 to 12.",
+    text: "Search clicks 58 to 49, click rate 1.18% to 0.89%, Google visits 88 to 67. The homepage 7.06 to 12.89 and Locations 9.80 to 13.20 (all searches), against 3.21 and 3.57 on November 2 – 8. Article clicks 15 to 9. Doctor page landings 42 to 33, doctor titles 122 to 72 views. The new-visitor rise came from direct: direct new users 143 to 191, 26 of 201 sessions engaged, 5 seconds of engagement on average; 67 new visitors on December 7. Instagram: 1 reel of its own and no post (the December 7 veterans giveaway post, a collab post with NYC Dental Smiles (605 views, 287 reach, 7 interactions), is counted on that account, not in these totals); interactions 29 to 7, reach per day 176 to 97, views 3,745 to 2,354, engagement rate 2.35% to 1.03%, followers flat. Booking short links 23 to 12.",
   },
   {
     role: "Next action",
-    text: "Plan Instagram through the holidays: 1 reel went out this week. Keep reading search against November 2 – 8 by page group; the homepage and Locations slipped again, and the December core update has not started. Look at the direct rise and December 7 by hour, city and browser in GA4. Ask Walter where the booking and homepage links are posted. Fix the Sobol title and confirm the WordPress leftovers.",
+    text: "Plan Instagram through the holidays: 1 reel of its own went out this week, beside the collab giveaway post. Keep reading search against November 2 – 8 by page group; the homepage and Locations slipped again, and the December core update has not started. Look at the direct rise and December 7 by hour, city and browser in GA4. Ask Walter where the booking and homepage links are posted. Fix the Sobol title and confirm the WordPress leftovers.",
   },
 ];
 
@@ -360,8 +369,8 @@ export const R = {
 
   /* ----------------------------------------------------------- WHAT WORKED */
   worked: {
-    lede: "The only feed piece was the December 9 reel on Yomi, the robotic-assisted system the practice uses to plan and place dental implants. It reached 198 accounts and drew 7 interactions, 6 likes and 1 share, 3.54% of its reach. 19.5% of plays went past 3 seconds and the average watch was 4.4 seconds. 3 Stories added 279 impressions. The reel took 300 of the account’s 2,354 views.",
-    ledeClient: "The December 9 reel introduced Yomi, the robotic-assisted system the practice uses for dental implants. It reached 198 accounts, with an engagement rate of 3.54%.",
+    lede: "The account’s own feed piece was the December 9 reel on Yomi, the robotic-assisted system the practice uses to plan and place dental implants. It reached 198 accounts and drew 7 interactions, 6 likes and 1 share, 3.54% of its reach. 19.5% of plays went past 3 seconds and the average watch was 4.4 seconds. 3 Stories added 279 impressions. The reel took 300 of the account’s 2,354 views. The December 7 veterans giveaway post, a collab post with NYC Dental Smiles, drew 605 views, 287 reach and 7 interactions (4 likes, 3 shares), 2.44%; Metricool counts it on the NYC Dental Smiles account, so it is shown with its own figures and not added to these totals (Walter, December 14).",
+    ledeClient: "The December 9 reel introduced Yomi, the robotic-assisted system the practice uses for dental implants. It reached 198 accounts, with an engagement rate of 3.54%. On December 7, a post shared with NYC Dental Smiles extended the veterans smile makeover giveaway through December 31, with 605 views and 287 accounts reached.",
     /* The title is the reel caption's first line, verbatim. */
     hero: {
       url: "https://www.instagram.com/reel/Dgvee4xhWfu/",
@@ -378,10 +387,18 @@ export const R = {
         "A reel on Yomi, a robotic-assisted dental implant system that helps the practice’s surgeons plan and place implants with accuracy and precision. Combining 3D imaging with real-time robotic guidance, it lets the team tailor each implant to the patient’s own anatomy. It reached 198 accounts and drew 7 interactions, among them 1 share. Its engagement rate, interactions divided by reach, was 3.54%.",
     },
     /* Every feed piece of the week gets a card. Titles are verbatim fragments
-       of each caption's opening. The Yomi reel was the only one this week. */
-    gallery: [] as { url: string; title: string; date: string; format: string; views: number; reach: number; interactions: number }[],
+       of each caption's opening. The Yomi reel is the hero; the collab post
+       with NYC Dental Smiles gets a card with its own figures (Walter, Dec 14),
+       read from Metricool brand NYCDS, which is the only brand that lists it. */
+    gallery: [
+      {
+        url: "https://www.instagram.com/p/DgqSmvYJGhl/",
+        title: "Our gratitude for those who have served extends far beyond Veterans Day.",
+        date: "December 7", format: "Collab post with NYC Dental Smiles", views: 605, reach: 287, interactions: 7,
+      },
+    ] as { url: string; title: string; date: string; format: string; views: number; reach: number; interactions: number }[],
     galleryNote:
-      "Stories ran alongside the reel on December 7 and 9.",
+      "On December 7, NYC Dental Smiles and DDS PC extended the veterans smile makeover giveaway: 1 veteran will receive a complimentary smile restoration, including a full upper-arch reconstruction with dental implants. As a veteran himself, Dr. El Chaar holds the initiative close to his heart. Nominations are open through December 31, and the recipient will be announced January 6, 2027. The post was shared with NYC Dental Smiles and is counted on that account, so its figures are shown here on their own and are not part of this account’s totals. Stories ran alongside the reel on December 7 and 9.",
   },
 
   /* ---------------------------------------------------------------- SOCIAL */
@@ -394,6 +411,7 @@ export const R = {
     items: [
       "The account holds at 3,380 followers, and 26 accounts engaged with the content this week.",
       "The December 9 reel introduced Yomi, the robotic-assisted system the practice uses to plan and place dental implants, tailored to each patient’s anatomy. It reached 198 accounts with an engagement rate of 3.54%.",
+      "On December 7, a post shared with NYC Dental Smiles extended the veterans smile makeover giveaway through December 31. It drew 605 views and reached 287 accounts.",
       "Stories added 279 impressions.",
     ],
     takeaway:
@@ -406,9 +424,9 @@ export const R = {
     items: [
       {
         tag: "Real gap",
-        title: "Instagram ran 1 reel and no feed post",
+        title: "Instagram ran 1 reel of its own and no post",
         body:
-          "The Yomi reel on December 9 was the week’s only feed piece, against a reel and a post the week before. Interactions 29 to 7, reach per day 176 to 97, views 3,745 to 2,354, engagement rate 2.35% to 1.03%, accounts engaged 65 to 26. The reel: 300 views, 198 reach, 7 interactions (6 likes, 1 share), 3.54%; 19.5% of plays past 3 seconds, 80.5% skipped, 4.4 seconds watched on average (Metricool gives no duration for it). Stories 3, 279 impressions, 93 average reach, against 4, 620 and 154. Followers flat at 3,380; Metricool’s gained and lost series reads 11 and 10.",
+          "The Yomi reel on December 9 was the account’s only feed piece of its own, against a reel and a post the week before; the December 7 veterans giveaway post, a collab post with NYC Dental Smiles (605 views, 287 reach, 7 interactions), is counted on that account. This account: interactions 29 to 7, reach per day 176 to 97, views 3,745 to 2,354, engagement rate 2.35% to 1.03%, accounts engaged 65 to 26. The reel: 300 views, 198 reach, 7 interactions (6 likes, 1 share), 3.54%; 19.5% of plays past 3 seconds, 80.5% skipped, 4.4 seconds watched on average (Metricool gives no duration for it). Stories 3, 279 impressions, 93 average reach, against 4, 620 and 154. Followers flat at 3,380; Metricool’s gained and lost series reads 11 and 10.",
       },
       {
         tag: "Real gap",
@@ -475,7 +493,7 @@ export const R = {
       },
       {
         title: "Instagram needs a steady rhythm",
-        body: "With 1 reel and no feed post, reach per day fell to 97, the lowest of the 5 weeks shown; the week before, with a reel and a post, reached 176 a day.",
+        body: "With 1 reel of its own and no post, reach per day fell to 97, the lowest of the 5 weeks shown; the week before, with a reel and a post, reached 176 a day. The collab giveaway post reached 287 on the NYC Dental Smiles account.",
       },
       {
         title: "Count new visitors with their engagement",
@@ -492,7 +510,7 @@ export const R = {
         action: "Plan Instagram through the holidays",
         owner: "Figment",
         metric: "Reach per day back above 200",
-        body: "1 reel and no feed post went out, and reach per day fell to 97. Plan 2 or 3 pieces a week through the holidays, with Beyond the Plate excerpts, which reached the most accounts in November, and Dr. El Chaar’s own messages, which drew the most interactions. The Yomi reel lost 80.5% of plays in the first 3 seconds, so open with the point.",
+        body: "1 reel of its own and no post went out, beside the collab giveaway post counted on NYC Dental Smiles, and reach per day fell to 97. Plan 2 or 3 pieces a week through the holidays, with Beyond the Plate excerpts, which reached the most accounts in November, and Dr. El Chaar’s own messages, which drew the most interactions. The Yomi reel lost 80.5% of plays in the first 3 seconds, so open with the point.",
       },
       {
         action: "Read search against November 2 – 8 by page group",
@@ -651,15 +669,16 @@ export const R = {
           ["Accounts engaged", "26 · from 65"],
           ["Followers", "3,380 · from 3,380"],
           ["Reels", "1 · 300 views · 198 reach · 7 interactions"],
+          ["Collab post with NYC Dental Smiles", "1 · 605 views · 287 reach · 7 interactions · not in the totals"],
           ["Reels, week before", "1 · 750 views · 535 reach · 25 interactions"],
           ["Feed posts, week before", "1 · 515 views · 139 reach · 4 interactions"],
           ["Stories", "3 · 279 impressions · 93 average reach · from 4, 620 and 154"],
-          ["Published", "1 reel · 3 Stories"],
+          ["Published", "1 reel · 3 Stories · 1 collab post with NYC Dental Smiles"],
         ],
         note:
-          "Metricool API pull for brand DDS PC, December 14, 8:58 AM, with November 30 – December 6 re-read and restated in full the same morning. Account figures are window-scoped: 2,354 views covers every piece viewed during the week, against the 300 the 1 new reel took. Story impressions are a different unit and are not added in. Engagement rate is interactions on posts and reels divided by reach per day times 7: 7 against 679 this week and 29 against 1,232 the week before. Interactions reconcile as 7 on the reel (6 likes, 1 share); the week before as 25 on the reel and 4 on the post, read today through the Metricool connector. The December 9 reel: 19.5% of plays went past 3 seconds, 80.5% skipped, 4.4 seconds watched on average; Metricool gives no duration or retention for it. Stories: 1 on December 7 and 2 on December 9. Followers 3,380 both Sundays; Metricool’s gained and lost series reads 11 and 10. No paid advertising ran (Walter, December 14), and every Metricool paid column is empty.",
+          "Metricool API pull for brand DDS PC, December 14, 8:58 AM, with November 30 – December 6 re-read and restated in full the same morning. Account figures are window-scoped: 2,354 views covers every piece viewed during the week, against the 300 the 1 new reel took. Story impressions are a different unit and are not added in. Engagement rate is interactions on posts and reels divided by reach per day times 7: 7 against 679 this week and 29 against 1,232 the week before. Interactions reconcile as 7 on the reel (6 likes, 1 share); the December 7 veterans giveaway collab post with NYC Dental Smiles (https://www.instagram.com/p/DgqSmvYJGhl/) is listed only under brand NYCDS, read December 14 at 605 views, 287 reach and 7 interactions (4 likes, 3 shares), so it is shown in its own row and not added to these totals (Walter, December 14); the week before as 25 on the reel and 4 on the post, read today through the Metricool connector. The December 9 reel: 19.5% of plays went past 3 seconds, 80.5% skipped, 4.4 seconds watched on average; Metricool gives no duration or retention for it. Stories: 1 on December 7 and 2 on December 9. Followers 3,380 both Sundays; Metricool’s gained and lost series reads 11 and 10. No paid advertising ran (Walter, December 14), and every Metricool paid column is empty.",
         noteClient:
-          "Account totals come from Metricool’s account-level figures, the same source every week, which keeps the comparison between weeks consistent. Figures count what happened during the 7 days of the report, and the account’s views cover every piece viewed in the week, not only the pieces published in it. Engagement rate is interactions divided by the week’s total reach, meaning average daily reach multiplied by 7. Figures for the week before were read again this week and include responses that arrived after last week’s report. No paid advertising ran this week.",
+          "Account totals come from Metricool’s account-level figures, the same source every week, which keeps the comparison between weeks consistent. Figures count what happened during the 7 days of the report, and the account’s views cover every piece viewed in the week, not only the pieces published in it. Engagement rate is interactions divided by the week’s total reach, meaning average daily reach multiplied by 7. Figures for the week before were read again this week and include responses that arrived after last week’s report. The December 7 giveaway post was shared with NYC Dental Smiles and is counted on that account, so its figures are shown in their own row and are not added to this account’s totals. No paid advertising ran this week.",
       },
       {
         id: "search",
